@@ -326,6 +326,29 @@ section[id],div[id].meal-block,div[id].park,#cta{scroll-margin-top:86px}
 .feat b{display:block;font-size:15px;font-weight:800;line-height:1.4;color:var(--ink)}
 .feat span{display:block;font-size:13.4px;color:var(--muted);font-weight:500;margin-top:4px;line-height:1.6}
 
+/* 블로그 후기 */
+.rev-grid{display:grid;gap:14px;margin-top:38px;grid-template-columns:1fr}
+@media (min-width:700px){ .rev-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.rev{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
+.rev:hover{transform:translateY(-3px);border-color:var(--ice-200);box-shadow:var(--shadow)}
+.rev::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--blue-600),#93C5FD 55%,transparent);z-index:2}
+.rev-media{display:block;width:100%;padding:0;border:0;background:var(--ice-50);cursor:zoom-in;overflow:hidden;position:relative}
+.rev-media img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.rev-media:hover img,.rev-media:focus-visible img{transform:scale(1.04)}
+.rev-badge{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.97);border:1px solid #fff;box-shadow:0 10px 22px -14px rgba(10,30,70,.55);font-size:11.8px;font-weight:800;letter-spacing:.02em;color:var(--label)}
+.rev-badge i{width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none}
+.rev-body{padding:20px 21px 24px;display:flex;flex-direction:column;flex:1}
+.rev-date{font-size:12.2px;letter-spacing:.04em;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.rev h3{font-size:17px;line-height:1.52;margin:9px 0 10px;color:var(--blue-900);letter-spacing:-.025em}
+.rev p{font-size:14px;line-height:1.8;color:var(--text);font-weight:500}
+.rev-link{margin-top:auto;padding-top:18px;font-size:13.2px;font-weight:800;color:var(--blue-600);text-decoration:none;display:inline-flex;align-items:center;gap:5px;align-self:flex-start}
+.rev-link svg{width:13px;height:13px;transition:transform .2s}
+.rev-link:hover{color:var(--blue-800);text-decoration:underline}
+.rev-link:hover svg{transform:translate(1px,-1px)}
+.rev-note{margin-top:22px;font-size:12.8px;color:var(--muted);font-weight:500;line-height:1.8;background:var(--ice-50);border:1px solid var(--line);border-left:2px solid var(--gold);border-radius:12px;padding:13px 16px}
+.rev-more{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:13.4px;font-weight:800;color:var(--label);text-decoration:none}
+.rev-more:hover{text-decoration:underline;text-underline-offset:3px}
+
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:40px}
 @media (min-width:520px){ .gallery{gap:11px} }
 @media (min-width:760px){ .gallery{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))} }
@@ -490,6 +513,7 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
       <a href="#stay">입원·시설</a>
       <a href="#meals">식단·주차</a>
       <a href="#location">오시는 길</a>
+      <a href="#reviews">블로그 후기</a>
     </nav>
 
     <div class="header-cta">
@@ -1214,6 +1238,67 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
     </div>
   </section>
 
+  <!-- 08 REVIEWS -->
+  <section class="sec" id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">08 · 블로그 후기</span>
+        <h2>입원하고 다녀온 기록</h2>
+        <p class="lead">논산떡보 블로그에 남긴 글 3편입니다. 병원이 만든 홍보 문구가 아니라 입원하고 다녀온 사람의 기록 그대로, 시설과 입원 생활 위주로 옮겼습니다.</p>
+      </div>
+
+      <div class="rev-grid">
+        <article class="rev">
+          <button class="rev-media" type="button" data-img="assets/treatment.jpg" data-cap="도수치료실">
+            <img src="assets/treatment.jpg" alt="도수치료실에서 치료를 받는 모습" width="1000" height="1000" loading="lazy">
+            <span class="rev-badge"><i></i>입원 후기 · 22일</span>
+          </button>
+          <div class="rev-body">
+            <span class="rev-date">2026. 9. 10.</span>
+            <h3>넘어져서 입원까지, 논산 물리치료 잘하는 한방병원 22일 치료 후기</h3>
+            <p>넘어진 뒤 걸음이 불편해져 22일 입원했습니다. 도수치료와 체외충격파를 받은 과정, 1인 1냉장고와 TV가 있는 병실, 정갈하게 나온 식사까지 담았습니다.</p>
+            <a class="rev-link" href="https://blog.naver.com/seven1210/224407402611" target="_blank" rel="noopener">블로그 원문 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="rev">
+          <button class="rev-media" type="button" data-img="assets/bedroom.jpg" data-cap="입원실 · 병상과 개인 TV">
+            <img src="assets/bedroom.jpg" alt="입원실 병상과 개인 TV" width="1000" height="1000" loading="lazy">
+            <span class="rev-badge"><i></i>입원 후기 · 6일</span>
+          </button>
+          <div class="rev-body">
+            <span class="rev-date">2026. 6. 11.</span>
+            <h3>논산 교통사고 24시간 입원 가능한 경희한방병원 6일 입원 후기</h3>
+            <p>교통사고 뒤 목과 허리가 아파 6일 입원했습니다. 침·약침·추나와 양방 재활을 함께 받은 경험, 24시간 입원 수속과 병원 식사 이야기를 적었습니다.</p>
+            <a class="rev-link" href="https://blog.naver.com/seven1210/224312869189" target="_blank" rel="noopener">블로그 원문 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="rev">
+          <button class="rev-media" type="button" data-img="assets/hero-lobby.jpg" data-cap="4층 로비 전경">
+            <img src="assets/hero-lobby.jpg" alt="논산경희한방병원 4층 로비 전경" width="1600" height="900" loading="lazy">
+            <span class="rev-badge"><i></i>방문 기록</span>
+          </button>
+          <div class="rev-body">
+            <span class="rev-date">2026. 3. 12.</span>
+            <h3>논산 한방병원 신축이라 깨끗하고 친절한 오거리 경희한방병원 후기</h3>
+            <p>지인이 교통사고로 입원한 병원을 찾은 날의 기록입니다. 로비와 보호자 대기실, 병실, 물리치료실, X-ray 촬영실까지 둘러본 이야기입니다.</p>
+            <a class="rev-link" href="https://blog.naver.com/seven1210/224214062131" target="_blank" rel="noopener">블로그 원문 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <p class="rev-note">세 글 모두 논산떡보 블로그에 남긴 개인 기록입니다. 진료 내용과 회복 과정은 개인에 따라 다를 수 있습니다.</p>
+      <a class="rev-more" href="https://blog.naver.com/seven1210" target="_blank" rel="noopener">논산떡보 블로그에서 더 보기 →</a>
+    </div>
+  </section>
+
   <!-- CTA -->
   <section class="cta" id="cta">
     <div class="wrap inner">
@@ -1250,6 +1335,7 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
           <li><a href="#care">진료 안내</a></li>
           <li><a href="#stay">입원·시설</a></li>
           <li><a href="#location">오시는 길</a></li>
+          <li><a href="#reviews">블로그 후기</a></li>
           <li><button class="link-btn" type="button" id="noticeReopen">공지 다시 보기</button></li>
         </ul>
       </div>
