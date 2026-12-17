@@ -1,0 +1,1561 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#EFF6FF">
+<meta name="description" content="논산 오거리 논산타워 4~6층, 60병상 한방병원. 양·한방 협진, 교통사고·산재, 수술 후 재활, 통증클리닉(도수치료·체외충격파·냉각치료), 추나·약침, 24시간·주말 입원 상담.">
+<title>논산경희한방병원</title>
+<!--
+  논산경희한방병원 홈페이지 시안 (2026.12 · 화이트 프리미엄 리디자인)
+  ▶ 카카오톡 채널 주소가 준비되면 아래 KAKAO_CHANNEL_URL 에 주소를 넣어 주세요.
+    (예: "https://pf.kakao.com/_xxxxx")  비어 있으면 안내 창이 뜹니다.
+  ▶ 전화번호·진료시간·층별 안내는 병원 게시물 기준입니다.
+  ▶ 색은 환하고 깨끗한 모던 화이트 톤:
+     순수 화이트(#FFFFFF) + 쿨 아이스 그레이(#F6F8FC) 교차,
+     모던 로얄 메디컬 블루(#1A4B8C · #2563EB), 아이스 블루(#EFF6FF) 배지,
+     샴페인 골드(#C5A059) 1px 헤어라인 포인트만 절제해 사용합니다.
+     다크모드에서도 항상 환한 라이트 톤을 유지하도록 color-scheme: light 로 고정했습니다.
+     색을 바꿀 때는 아래 :root 값만 고치면 전체에 반영됩니다.
+  ▶ 모든 콘텐츠 사진은 1:1 정사각(assets/*.jpg, 1000×1000)입니다. 히어로 배너의
+     로비 사진(hero-lobby.jpg)만 와이드 비율을 유지합니다.
+  ▶ '04 통증클리닉' 섹션은 pain-clinic(안내 표지)·manual-therapy(도수치료)·
+     shockwave(체외충격파 기기)·cooling(냉각치료기) 4장의 1:1 사진을 씁니다.
+  ▶ 첫 화면 공지 팝업은 아래 script 의 NOTICE_CONFIG 하나로 관리합니다.
+     (enabled:false 면 뜨지 않고, title·lines·cta 를 고치면 내용이 바뀝니다. id 를 바꾸면
+      '오늘 하루 보지 않기' 기록이 새로 시작됩니다.)
+  ▶ 60병상 입원실 사진은 '01 병원 소개'의 .ward-grid 정사각 그리드에서 볼 수 있습니다.
+     정문 사진은 병원 소개 상단과 오시는 길·갤러리에, X-ray 촬영실 사진은
+     '01 / DIAGNOSIS' 카드와 진료 안내·갤러리에 들어 있습니다. 사진을 누르면 크게 보입니다.
+-->
+<style>
+:root{
+  color-scheme:light;
+  /* 환하고 깨끗한 모던 화이트 · 로얄 메디컬 블루 팔레트 */
+  --blue-900:#0B1220;
+  --blue-800:#1A4B8C;
+  --blue-600:#2563EB;
+  --blue-500:#3B82F6;
+  --ice-50:#F6F8FC;
+  --ice-100:#EFF6FF;
+  --ice-200:#DBEAFE;
+  --white:#FFFFFF;
+  --ink:#0B1220;
+  --text:#1E293B;
+  --muted:#475569;
+  --label:#1E40AF;
+  --line:#E3ECF8;
+  --line-soft:#EDF3FB;
+  --gold:#C5A059;
+  --gold-soft:#E6D3AE;
+  --bar-h:64px;
+  --radius:18px;
+  --radius-lg:24px;
+  --radius-sm:14px;
+  --shadow-sm:0 2px 10px rgba(20,50,100,.04);
+  --shadow:0 18px 44px -26px rgba(20,50,100,.28), 0 2px 8px rgba(20,50,100,.04);
+  --shadow-lg:0 34px 70px -38px rgba(20,50,100,.42);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:#FFFFFF}
+body{
+  margin:0;background:var(--white);color:var(--ink);
+  font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:16px;line-height:1.7;letter-spacing:-.01em;font-weight:450;
+  word-break:keep-all;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+  color-scheme:light;
+}
+img{max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;margin:0}
+p{margin:0}
+button{font-family:inherit}
+::selection{background:var(--ice-200);color:var(--blue-900)}
+:focus-visible{outline:2px solid var(--blue-600);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media (min-width:900px){ .wrap{padding:0 40px} }
+section[id],div[id].meal-block,div[id].park,#cta{scroll-margin-top:86px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--blue-800);color:#fff;padding:10px 16px;z-index:200;border-radius:0 0 10px 0}
+.skip:focus{left:0;top:0}
+
+/* ---------- top bar + header ---------- */
+.topbar{background:linear-gradient(90deg,var(--ice-100),var(--ice-50));color:#233A5C;font-size:12px;font-weight:600;letter-spacing:.02em;border-bottom:1px solid var(--line-soft)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:36px;gap:12px}
+.topbar .loc{display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar a{color:var(--label);text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:700}
+.topbar .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none}
+@media (max-width:620px){ .topbar .loc{display:none} .topbar .wrap{justify-content:center} }
+
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);border-bottom:1px solid var(--line-soft);transition:box-shadow .3s,background .3s}
+.site-header.scrolled{background:rgba(255,255,255,.95);box-shadow:0 12px 30px -22px rgba(20,50,100,.35)}
+.header-inner{display:flex;align-items:center;gap:16px;min-height:70px;position:relative}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--blue-900);flex:none}
+.mark{width:40px;height:40px;color:var(--blue-800);flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font-weight:700;font-size:18.5px;letter-spacing:-.03em}
+.brand-text small{font-size:9px;letter-spacing:.12em;color:var(--muted);font-weight:600;margin-top:3px;white-space:nowrap}
+@media (max-width:420px){ .brand-text strong{font-size:16.5px} .brand-text small{display:none} }
+
+.nav{display:none}
+.header-cta{margin-left:auto;display:flex;align-items:center;gap:10px}
+.tel-mini{display:none;align-items:center;gap:8px;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--blue-800);letter-spacing:.01em}
+.tel-mini svg{width:16px;height:16px;color:var(--blue-600)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 24px;border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:700;border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s,color .2s,box-shadow .2s;white-space:nowrap;cursor:pointer;letter-spacing:-.01em}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--blue-800);color:#fff;box-shadow:0 10px 22px -12px rgba(26,75,140,.65)}
+.btn-primary:hover{background:var(--blue-600)}
+.btn-blue{background:linear-gradient(135deg,var(--blue-800),var(--blue-600));color:#fff;box-shadow:0 14px 26px -14px rgba(26,75,140,.7)}
+.btn-blue:hover{box-shadow:0 18px 30px -14px rgba(37,99,235,.7)}
+.btn-soft{background:#fff;border-color:var(--ice-200);color:var(--blue-800);box-shadow:var(--shadow-sm)}
+.btn-soft:hover{border-color:var(--blue-500);color:var(--label)}
+.btn-white{background:#fff;color:var(--blue-800);box-shadow:0 12px 26px -14px rgba(10,30,70,.4)}
+.btn-white:hover{background:var(--ice-100)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.08)}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.btn-line{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-line:hover{border-color:var(--blue-500);color:var(--label)}
+.header-cta .btn{padding:11px 20px;font-size:14px}
+.burger{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:13.5px;font-weight:600;color:var(--blue-900);cursor:pointer}
+.burger svg{width:16px;height:16px}
+@media (min-width:1200px){
+  .burger{display:none}
+  .nav{display:flex;gap:17px;margin-left:auto}
+  .nav a{position:relative;text-decoration:none;font-size:14.6px;font-weight:650;color:var(--text);padding:6px 0;white-space:nowrap;transition:color .2s}
+  .nav a:hover,.nav a[aria-current="true"]{color:var(--label)}
+  .nav a::after{content:"";position:absolute;left:50%;right:50%;bottom:-2px;height:1px;background:var(--gold);transition:left .25s,right .25s}
+  .nav a:hover::after,.nav a[aria-current="true"]::after{left:0;right:0}
+  .header-cta{margin-left:18px}
+}
+@media (min-width:620px){ .tel-mini{display:inline-flex} }
+@media (max-width:1199px){
+  .nav{position:absolute;top:100%;left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg);padding:6px 20px 14px;flex-direction:column;gap:0}
+  .nav.open{display:flex}
+  .nav a{text-decoration:none;padding:13px 2px;font-size:15.5px;font-weight:650;color:var(--text);border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center}
+  .nav a:last-child{border-bottom:0}
+  .nav a::after{content:"→";color:var(--blue-500);font-size:13px}
+  .header-cta .btn{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:linear-gradient(180deg,var(--ice-100) 0%,var(--ice-50) 34%,#FFFFFF 100%);padding:16px 0 clamp(48px,6vw,84px);overflow:hidden}
+.hero-stage{max-width:1280px;margin:0 auto;padding:0 14px;position:relative}
+.hero-media{position:relative;height:clamp(300px,46vw,560px);border-radius:26px;overflow:hidden;background:url("assets/hero-lobby.jpg") 30% 55%/cover no-repeat;box-shadow:var(--shadow-lg);filter:saturate(1.05) contrast(1.02)}
+.hero-media::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,0) 58%,rgba(246,248,252,.45) 100%);pointer-events:none}
+@media (min-width:760px){
+  .hero-media{background-position:center 55%}
+}
+.hero-chips{position:absolute;left:clamp(14px,2.6vw,30px);top:clamp(14px,2.6vw,28px);display:flex;gap:8px;flex-wrap:wrap;z-index:2}
+.hero-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #FFFFFF;box-shadow:0 12px 26px -14px rgba(10,30,70,.55);font-size:13px;font-weight:800;color:var(--label);letter-spacing:.01em}
+.hero-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+.hero-wrap{max-width:1180px;margin:0 auto;padding:0 20px;position:relative;z-index:3}
+@media (min-width:900px){ .hero-wrap{padding:0 40px} }
+.hero-card{position:relative;margin-top:clamp(-120px,-9vw,-54px);background:rgba(255,255,255,.97);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid #FFFFFF;border-radius:var(--radius-lg);box-shadow:0 34px 70px -34px rgba(20,50,100,.35),0 2px 10px rgba(20,50,100,.05);padding:clamp(24px,4.4vw,52px)}
+.hero-card .eyebrow{margin-bottom:0}
+.hero h1{font-size:clamp(30px,4.6vw,56px);line-height:1.28;color:var(--blue-900);letter-spacing:-.04em;font-weight:800;margin-top:18px;max-width:14em}
+.hero h1 .accent{color:#1D4ED8}
+.hero p.sub{margin-top:18px;font-size:clamp(14.5px,1.6vw,17px);line-height:1.8;color:var(--text);font-weight:500;max-width:36em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.hero-facts{margin-top:30px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,1fr);gap:18px 12px}
+.hero-facts b{display:block;font-size:11px;letter-spacing:.14em;color:var(--label);font-weight:800;margin-bottom:4px}
+.hero-facts span{font-size:14px;color:var(--ink);font-weight:700}
+@media (min-width:760px){
+  .hero-facts{grid-template-columns:repeat(4,1fr);gap:0}
+  .hero-facts div{padding:2px 20px;border-left:1px solid var(--line)}
+  .hero-facts div:first-child{padding-left:0;border-left:0}
+}
+
+/* ---------- sections ---------- */
+.sec{padding:clamp(58px,8vw,108px) 0;background:var(--white)}
+.sec--ice{background:var(--ice-50)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--label);font-weight:800;background:var(--ice-100);border:1px solid var(--ice-200);padding:7px 13px;border-radius:999px}
+.eyebrow::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none}
+.sec h2{font-size:clamp(26px,3.4vw,40px);line-height:1.34;margin-top:16px;color:var(--blue-900)}
+.lead{margin-top:16px;color:var(--text);font-size:clamp(15px,1.5vw,16.5px);line-height:1.9;font-weight:500;max-width:60ch}
+.sec-head{max-width:760px}
+.sec-head--center{margin:0 auto;text-align:center}
+
+.split{display:grid;gap:clamp(28px,4.5vw,60px);grid-template-columns:1fr;align-items:center}
+@media (min-width:900px){ .split{grid-template-columns:1.02fr .98fr} .split--flip .split-media{order:-1} }
+.split-media{position:relative}
+.frame{position:relative;border-radius:22px;overflow:hidden;background:var(--ice-50);box-shadow:var(--shadow)}
+.frame img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.frame::after{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.6);border-radius:14px;pointer-events:none}
+.stat-float{position:absolute;right:16px;bottom:16px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px 16px 13px;border:1px solid rgba(255,255,255,.95);border-left:2px solid var(--gold);border-radius:14px;box-shadow:0 16px 34px -20px rgba(20,50,100,.4)}
+.photo-cap{margin:10px 0 0;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.01em;display:flex;align-items:center;gap:7px}
+.photo-cap::before{content:"";width:16px;height:1px;background:var(--gold);flex:none}
+.stat-float b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--blue-800);line-height:1.2}
+.stat-float span{font-size:12.2px;letter-spacing:.03em;color:var(--muted);font-weight:600}
+
+/* 60병상 입원실 사진 — 정사각 그리드 */
+.ward{margin-top:clamp(34px,4.6vw,56px);padding-top:clamp(24px,3.2vw,34px);border-top:1px solid var(--line)}
+.ward-head{display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap;margin-bottom:16px}
+.ward-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.14em;font-weight:800;color:var(--label);white-space:nowrap}
+.ward-eyebrow::before{content:"";width:20px;height:1px;background:var(--gold);flex:none}
+.ward-hint{font-size:13.4px;color:var(--muted);font-weight:500;line-height:1.6}
+.ward-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:760px){ .ward-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px} }
+.ward-grid button{position:relative;display:block;width:100%;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--ice-50);cursor:zoom-in;box-shadow:0 18px 36px -24px rgba(20,50,100,.4)}
+.ward-grid img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ward-grid button:hover img,.ward-grid button:focus-visible img{transform:scale(1.04)}
+.ward-grid .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 11px 10px;font-size:12.5px;color:#fff;text-align:left;letter-spacing:.02em;line-height:1.4;font-weight:600;background:linear-gradient(transparent,rgba(8,22,46,.9))}
+
+.diff-grid{display:grid;gap:14px;margin-top:40px;grid-template-columns:1fr}
+@media (min-width:700px){ .diff-grid{grid-template-columns:repeat(3,1fr)} }
+.diff{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s,border-color .25s;overflow:hidden;display:flex;flex-direction:column}
+.diff:hover{transform:translateY(-3px);border-color:var(--ice-200);box-shadow:var(--shadow)}
+.diff-media{display:block;width:100%;padding:0;border:0;background:var(--ice-50);cursor:zoom-in;overflow:hidden}
+.diff-media img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.diff-media:hover img,.diff-media:focus-visible img{transform:scale(1.05)}
+.diff-body{padding:20px 22px 26px}
+.diff .num{display:inline-flex;align-items:center;font-size:11px;letter-spacing:.1em;color:var(--label);background:var(--ice-100);border:1px solid var(--ice-200);border-radius:999px;padding:5px 11px;font-weight:800}
+.diff h3{font-size:18.5px;margin:12px 0 8px;color:var(--blue-900)}
+.diff p{font-size:14.3px;color:var(--text);font-weight:500;line-height:1.78}
+
+/* doctors */
+.docs{display:grid;gap:16px;margin-top:40px;grid-template-columns:1fr}
+@media (min-width:760px){ .docs{grid-template-columns:1fr 1fr} }
+.doc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,3vw,34px);position:relative;overflow:hidden;box-shadow:var(--shadow-sm)}
+.doc::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--blue-600),#93C5FD 55%,transparent)}
+.doc-top{display:flex;align-items:center;gap:16px}
+.mono{width:64px;height:64px;border-radius:50%;border:1px solid var(--ice-200);display:grid;place-items:center;font-size:23px;font-weight:700;color:var(--blue-800);flex:none;background:var(--ice-100)}
+/* 의료진 프로필 사진 (이름·직함 옆 원형 사진, 누르면 크게 보기) */
+.doc-photo{width:82px;height:82px;padding:0;border:1px solid var(--ice-200);border-radius:50%;overflow:hidden;flex:none;background:var(--ice-100);cursor:zoom-in;box-shadow:0 8px 20px -12px rgba(20,50,100,.5),0 0 0 3px #fff;transition:transform .25s ease,box-shadow .25s ease;display:block;-webkit-appearance:none;appearance:none}
+.doc-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.doc-photo:hover,.doc-photo:focus-visible{transform:translateY(-1px) scale(1.02);box-shadow:0 12px 24px -12px rgba(20,50,100,.55),0 0 0 3px #fff}
+@media (max-width:420px){ .doc-photo{width:74px;height:74px} }
+.doc h3{font-size:22px;color:var(--blue-900)}
+.doc .role{font-size:12.5px;letter-spacing:.05em;color:var(--label);margin-top:4px;font-weight:700}
+.doc p.about{margin-top:16px;font-size:14.8px;line-height:1.82;color:var(--text);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line-soft)}
+.chip{font-size:12.5px;padding:6px 12px;border:1px solid var(--ice-200);border-radius:999px;color:var(--label);background:var(--ice-100);font-weight:700}
+.doc-note{margin-top:22px;font-size:13.6px;color:var(--muted);font-weight:500;display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;line-height:1.7}
+.doc-note svg{width:16px;height:16px;color:var(--blue-600);flex:none;margin-top:3px}
+
+/* care tabs */
+.tabs{margin-top:34px;display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:var(--ice-50);border:1px solid var(--line);border-radius:999px;padding:10px 17px;font-size:14px;font-weight:650;color:var(--text);cursor:pointer;white-space:nowrap;transition:color .2s,background .2s,border-color .2s,box-shadow .2s}
+.tab:hover{color:var(--label);border-color:var(--ice-200);background:#fff}
+.tab[aria-selected="true"]{background:var(--blue-800);border-color:var(--blue-800);color:#fff;font-weight:800;box-shadow:0 10px 22px -12px rgba(26,75,140,.65)}
+@media (min-width:820px){ .tabs{flex-wrap:wrap;overflow:visible} }
+.panel{padding-top:clamp(26px,3.6vw,44px)}
+.panel[hidden]{display:none}
+.panel-grid{display:grid;gap:clamp(24px,3.4vw,48px);grid-template-columns:1fr;align-items:center}
+@media (min-width:900px){ .panel-grid{grid-template-columns:1.04fr .96fr} }
+.panel h3{font-size:clamp(21px,2.4vw,27px);color:var(--blue-900)}
+.panel p.desc{margin-top:14px;color:var(--text);font-size:15px;line-height:1.85;font-weight:500;max-width:52ch}
+.checks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:11px}
+.checks li{display:flex;gap:11px;font-size:15px;line-height:1.6;font-weight:500;align-items:flex-start;color:var(--text)}
+.checks svg{width:17px;height:17px;color:var(--blue-600);flex:none;margin-top:4px}
+.figure{margin:0;position:relative;border-radius:var(--radius);overflow:hidden;background:var(--ice-50);border:1px solid var(--line);box-shadow:var(--shadow)}
+.figure img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 13px;font-size:12.8px;font-weight:600;letter-spacing:.05em;color:#fff;background:linear-gradient(transparent,rgba(8,22,46,.88))}
+.art{aspect-ratio:1/1;border:1px solid var(--line);border-radius:var(--radius);background:radial-gradient(circle at 78% 18%,rgba(37,99,235,.12),transparent 58%),linear-gradient(160deg,var(--ice-50),var(--ice-100));display:grid;place-items:center;position:relative;overflow:hidden}
+.art svg{width:118px;height:118px;color:var(--blue-600);opacity:.85}
+.art span{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:11.5px;letter-spacing:.18em;color:var(--muted);font-weight:600}
+.care-note{margin-top:34px;padding:15px 18px;background:var(--ice-50);border:1px solid var(--line);border-radius:14px;font-size:13.4px;color:var(--muted);font-weight:500;line-height:1.8}
+
+/* 통증클리닉 · 치료 프로그램 */
+.tx-chips{margin-top:22px;padding-top:0;border-top:0}
+.tx-grid{display:grid;gap:14px;margin-top:32px;grid-template-columns:1fr}
+@media (min-width:560px){ .tx-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:1080px){ .tx-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.tx{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
+.tx:hover{transform:translateY(-3px);border-color:var(--ice-200);box-shadow:var(--shadow)}
+.tx-media{display:block;width:100%;padding:0;border:0;background:var(--ice-50);cursor:zoom-in;overflow:hidden;position:relative}
+.tx-media img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tx-media:hover img,.tx-media:focus-visible img{transform:scale(1.05)}
+.tx-media .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;font-size:11.8px;font-weight:600;color:#fff;text-align:left;letter-spacing:.02em;line-height:1.4;background:linear-gradient(transparent,rgba(8,22,46,.88))}
+.tx-body{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}
+.tx .num{display:inline-flex;align-items:center;font-size:11px;letter-spacing:.1em;color:var(--label);background:var(--ice-100);border:1px solid var(--ice-200);border-radius:999px;padding:5px 11px;font-weight:800;align-self:flex-start}
+.tx h3{font-size:18px;margin:11px 0 8px;color:var(--blue-900)}
+.tx p.desc{font-size:14px;line-height:1.8;color:var(--text);font-weight:500}
+.tx-facts{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line-soft);display:grid;gap:9px}
+.tx-facts>div{display:grid;grid-template-columns:52px 1fr;gap:9px;font-size:13.2px;line-height:1.62}
+.tx-facts dt{color:var(--label);font-weight:800;font-size:12.4px;letter-spacing:.02em}
+.tx-facts dd{margin:0;color:var(--text);font-weight:500}
+.tx-link{margin-top:auto;padding-top:15px;font-size:12.8px;font-weight:700;color:var(--blue-600);text-decoration:none;display:inline-flex;align-items:center;gap:5px;align-self:flex-start}
+.tx-link:hover{color:var(--blue-800);text-decoration:underline}
+.ins{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:clamp(20px,2.6vw,28px);display:grid;gap:20px}
+@media (min-width:820px){ .ins{grid-template-columns:1.1fr .9fr;align-items:center;gap:34px} }
+.ins .ins-label{font-size:11.5px;letter-spacing:.1em;color:var(--label);font-weight:800;background:var(--ice-100);border:1px solid var(--ice-200);border-radius:999px;padding:5px 11px;display:inline-flex}
+.ins h3{font-size:17.5px;color:var(--blue-900);margin:11px 0 8px;line-height:1.45}
+.ins p{font-size:13.5px;color:var(--muted);line-height:1.78;font-weight:500}
+.ins-table{width:100%;border-collapse:collapse;font-size:13.4px}
+.ins-table th{text-align:left;font-weight:700;color:var(--ink);padding:11px 12px 11px 0;width:36%;vertical-align:top;border-bottom:1px solid var(--line-soft)}
+.ins-table td{text-align:right;padding:11px 0;color:var(--text);font-weight:600;border-bottom:1px solid var(--line-soft);line-height:1.6}
+.ins-table tr:last-child th,.ins-table tr:last-child td{border-bottom:0}
+.ins-foot{margin-top:14px;font-size:12.4px;color:var(--muted);font-weight:500;line-height:1.75}
+
+/* hours — light ice section */
+.sec--hours{background:linear-gradient(180deg,var(--ice-100) 0%,var(--ice-50) 100%);position:relative;overflow:hidden}
+.sec--hours::before{content:"";position:absolute;top:-160px;right:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.10),transparent 65%);pointer-events:none}
+.sec--hours .wrap{position:relative}
+.hours-grid{display:grid;gap:clamp(18px,2.6vw,26px);grid-template-columns:1fr;margin-top:40px;position:relative}
+@media (min-width:900px){ .hours-grid{grid-template-columns:1.06fr .94fr;align-items:start} }
+.hours-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,34px);box-shadow:var(--shadow)}
+.hours-table{width:100%;border-collapse:collapse}
+.hours-table tr{border-bottom:1px solid var(--line-soft)}
+.hours-table tr:last-child{border-bottom:0}
+.hours-table th{text-align:left;font-weight:650;font-size:15px;color:var(--ink);padding:16px 0;width:42%;vertical-align:top}
+.hours-table td{text-align:right;font-size:15.5px;padding:16px 0;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hours-table td small{display:block;font-size:12.8px;color:var(--muted);font-weight:500;margin-top:2px;white-space:normal}
+.hours-table td em{font-style:normal;color:var(--label);font-weight:800}
+.badge24{display:flex;gap:14px;align-items:center;margin-top:24px;padding:16px 18px;border:1px solid var(--ice-200);border-left:2px solid var(--gold);background:var(--ice-100);border-radius:14px}
+.badge24 b{font-size:18px;color:var(--ink);display:block;line-height:1.3;font-weight:800}
+.badge24 span{font-size:13.6px;color:var(--text);font-weight:500}
+.badge24 svg{width:26px;height:26px;color:var(--blue-600);flex:none}
+.floors{display:grid;gap:12px}
+.floor{border:1px solid var(--line);background:#fff;border-radius:var(--radius);padding:20px 22px;display:flex;gap:16px;align-items:flex-start;box-shadow:var(--shadow-sm)}
+.floor b{font-family:"Bodoni Moda",serif;font-size:21px;font-weight:800;color:var(--label);line-height:1;flex:none;padding:8px 10px;background:var(--ice-100);border-radius:10px;min-width:54px;text-align:center}
+.floor div{font-size:14.4px;line-height:1.75;color:var(--text);font-weight:500}
+.floor strong{display:block;color:var(--ink);font-size:15px;margin-bottom:3px;font-weight:800}
+.floor span{display:block;color:var(--muted);font-size:13.2px;font-weight:500}
+.hours-foot{margin-top:22px;font-size:12.8px;color:var(--muted);font-weight:500;line-height:1.8}
+
+/* stay */
+.feat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:36px}
+@media (min-width:700px){ .feat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} }
+.feat{border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column}
+.feat-media{display:block;width:100%;padding:0;border:0;background:var(--ice-50);cursor:zoom-in;overflow:hidden;position:relative}
+.feat-media img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.feat-media:hover img,.feat-media:focus-visible img{transform:scale(1.05)}
+.feat-body{padding:14px 15px 17px}
+.feat b{display:block;font-size:15px;font-weight:800;line-height:1.4;color:var(--ink)}
+.feat span{display:block;font-size:13.4px;color:var(--muted);font-weight:500;margin-top:4px;line-height:1.6}
+
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:40px}
+@media (min-width:520px){ .gallery{gap:11px} }
+@media (min-width:760px){ .gallery{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))} }
+.gallery button{position:relative;padding:0;border:0;background:none;border-radius:16px;overflow:hidden;cursor:zoom-in;display:block;width:100%;align-self:start;box-shadow:0 14px 34px -24px rgba(20,50,100,.35)}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:var(--ice-50);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gallery button:hover img,.gallery button:focus-visible img{transform:scale(1.05)}
+.gallery .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 11px;font-size:12.5px;font-weight:600;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(8,22,46,.88));letter-spacing:.02em}
+
+.meal-block{margin-top:clamp(38px,5vw,58px);border-top:1px solid var(--line);padding-top:clamp(28px,4vw,40px)}
+.meal-block h3{font-size:clamp(19px,2.2vw,23px);color:var(--blue-900)}
+.meal-block p.hint{font-size:13.6px;color:var(--muted);font-weight:500;margin-top:8px}
+.meals{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+@media (min-width:760px){ .meals{grid-template-columns:repeat(4,1fr)} }
+.meals figure{margin:0}
+.meals img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:var(--ice-50)}
+.meals figcaption{font-size:12.4px;color:var(--muted);font-weight:600;margin-top:8px;letter-spacing:.02em}
+
+.park{display:grid;gap:6px;margin-top:34px;padding:24px 26px;border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--ice-50);border-radius:var(--radius)}
+.park b{font-size:16px;color:var(--blue-900)}
+.park p{font-size:14.2px;color:var(--text);font-weight:500;line-height:1.8}
+.park .tag{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--label);background:var(--ice-100);border:1px solid var(--ice-200);padding:5px 12px;border-radius:999px;margin-top:6px;font-weight:800;width:max-content}
+
+/* location */
+.loc-grid{display:grid;gap:clamp(26px,4vw,50px);grid-template-columns:1fr;margin-top:40px}
+@media (min-width:900px){ .loc-grid{grid-template-columns:.86fr 1.14fr;align-items:stretch} .loc-map .map-card iframe{flex:1;height:auto;min-height:420px} }
+.info{display:grid;gap:0;margin:0}
+.info-row{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.info-row dt{font-size:12.5px;letter-spacing:.1em;color:var(--label);font-weight:800;padding-top:3px}
+.info-row dd{margin:0;font-size:15.2px;font-weight:500;line-height:1.7;color:var(--ink)}
+.info-row dd a{text-decoration:none;font-weight:800;color:var(--label)}
+.info-row dd small{display:block;font-size:13px;color:var(--muted);font-weight:500;margin-top:3px}
+.map-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.map-card iframe{display:block;width:100%;height:340px;border:0}
+.map-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-top:1px solid var(--line-soft);font-size:13.2px;color:var(--muted);font-weight:500;flex-wrap:wrap}
+.map-foot a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--label);font-weight:800}
+.map-foot svg{width:14px;height:14px}
+.loc-col{min-width:0}
+.loc-map{min-width:0;height:100%;display:flex}
+.loc-map .map-card{width:100%;display:flex;flex-direction:column}
+
+.loc-photo{margin:22px 0 0;position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm);background:var(--ice-50)}
+.loc-photo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.loc-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:32px 16px 12px;font-size:12.6px;font-weight:600;letter-spacing:.02em;color:#fff;background:linear-gradient(transparent,rgba(8,22,46,.86))}
+
+/* cta */
+.cta{background:#fff;padding:clamp(10px,2vw,24px) 0 clamp(50px,7vw,88px)}
+.cta .inner{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,var(--blue-800) 0%,var(--blue-600) 100%);color:#fff;text-align:center;padding:clamp(42px,6vw,74px) clamp(22px,4vw,48px);box-shadow:0 34px 70px -34px rgba(26,75,140,.55)}
+.cta .inner::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% -10%,rgba(255,255,255,.3),transparent 56%);pointer-events:none}
+.cta .eyebrow{position:relative;background:rgba(255,255,255,.95);border-color:#FFFFFF;color:var(--ink);box-shadow:0 10px 22px -14px rgba(6,18,44,.5)}
+.cta h2{position:relative;color:#fff;font-size:clamp(24px,3.1vw,34px);margin-top:16px}
+.cta .tel{position:relative;display:inline-block;font-family:"Bodoni Moda",serif;font-weight:600;font-size:clamp(36px,6vw,60px);letter-spacing:.02em;color:#fff;text-decoration:none;margin-top:16px;line-height:1.1}
+.cta .tel:hover{color:var(--ice-200)}
+.cta .note{position:relative;font-size:13.6px;color:rgba(255,255,255,.95);font-weight:500;margin-top:8px}
+.cta-actions{position:relative;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+
+/* footer */
+footer{background:var(--ice-50);color:var(--muted);font-size:13.4px;font-weight:500;line-height:1.9;padding:46px 0 40px;border-top:1px solid var(--line)}
+.footer-top{display:grid;gap:26px;grid-template-columns:1fr;padding-bottom:28px;border-bottom:1px solid var(--line)}
+@media (min-width:820px){ .footer-top{grid-template-columns:1.2fr .9fr .9fr} }
+footer .fbrand{font-weight:700;font-size:19px;color:var(--blue-900);line-height:1.5;letter-spacing:-.03em}
+footer .fbrand small{display:block;font-size:9px;letter-spacing:.14em;color:var(--muted);margin-top:6px;font-weight:600}
+footer h4{font-size:12px;letter-spacing:.14em;color:var(--label);margin-bottom:10px;font-weight:800}
+footer a{color:var(--text);font-weight:600;text-decoration:none}
+footer a:hover{color:var(--label)}
+footer .link-btn{padding:0;font-size:13.4px;font-weight:600;color:var(--text);text-decoration:none}
+footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underline-offset:3px}
+.footer-list{list-style:none;margin:0;padding:0}
+.footer-list li{padding:2px 0}
+.copy{margin-top:24px;font-size:12.4px;color:#475569;font-weight:500;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* floating */
+.fab-stack{position:fixed;right:22px;bottom:26px;z-index:60;display:none;flex-direction:column;gap:9px;align-items:flex-end}
+@media (min-width:861px){ .fab-stack{display:flex} }
+.fab{display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 18px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;border:1px solid transparent;box-shadow:0 16px 32px -16px rgba(20,50,100,.45);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.fab:hover{transform:translateY(-2px);box-shadow:0 20px 36px -16px rgba(20,50,100,.5)}
+.fab svg{width:18px;height:18px;flex:none}
+.fab.tel{background:linear-gradient(135deg,var(--blue-800),var(--blue-600));color:#fff}
+.fab.kakao{background:#FEE500;color:#3A1D1D}
+.fab.top{width:50px;padding:0;justify-content:center;background:#fff;color:var(--blue-800);border-color:var(--line);opacity:0;pointer-events:none;transition:opacity .3s,transform .2s}
+.fab.top.show{opacity:1;pointer-events:auto}
+
+.mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.93);backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);border-top:1px solid var(--line)}
+@media (min-width:861px){ .mobile-bar{display:none} }
+.mobile-bar a,.mobile-bar button{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.mobile-bar svg{width:17px;height:17px}
+.mb-tel{background:linear-gradient(135deg,var(--blue-800),var(--blue-600));color:#fff;box-shadow:0 10px 20px -12px rgba(26,75,140,.65)}
+.mb-kakao{background:#FEE500;color:#3A1D1D}
+@media (max-width:860px){ body{padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom))} }
+
+/* modal + lightbox */
+.modal,.lightbox{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:22px;background:rgba(12,28,56,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal[hidden],.lightbox[hidden]{display:none}
+.modal-card{background:#fff;border-radius:22px;max-width:430px;width:100%;padding:30px 26px 24px;border:1px solid var(--line);box-shadow:0 30px 70px -24px rgba(10,30,70,.5);position:relative}
+.modal-card h3{font-size:20px;margin-bottom:12px;color:var(--blue-900)}
+.modal-card p{font-size:14.6px;line-height:1.8;color:var(--text);font-weight:500}
+.modal-card p strong{color:var(--label);font-weight:800}
+.modal-actions{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.modal-actions .btn{flex:1;min-width:130px}
+/* 첫 화면 공지 팝업 */
+.notice-card{max-width:430px;border-radius:20px;padding:26px 22px 16px;max-height:86vh;overflow:auto}
+.notice-badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--blue-800);background:var(--ice-100);border:1px solid var(--ice-200);border-radius:999px;padding:5px 11px}
+.notice-badge[hidden],.notice-card .modal-actions[hidden]{display:none}
+.notice-card h3{font-size:19.5px;line-height:1.4;letter-spacing:-.01em;margin:12px 0 10px}
+.notice-card h3 .notice-red{color:#DC2626;font-weight:800}
+.notice-body p{font-size:14.2px;line-height:1.78;color:var(--text);font-weight:500}
+.notice-body ul{margin:11px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.notice-body li{position:relative;padding-left:13px;font-size:13.8px;line-height:1.68;color:var(--muted);font-weight:500}
+.notice-body li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--blue-600)}
+.notice-body strong{color:var(--label);font-weight:800;white-space:nowrap}
+.notice-card .modal-actions{margin-top:20px}
+.notice-card .modal-actions .btn{white-space:nowrap}
+.notice-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:6px;border-top:1px solid var(--line-soft)}
+.link-btn{background:none;border:0;padding:9px 2px;font:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.link-btn:hover{color:var(--blue-800)}
+.x{position:absolute;top:10px;right:10px;width:34px;height:34px;display:grid;place-items:center;background:none;border:0;border-radius:50%;color:var(--muted);cursor:pointer;font-size:20px;line-height:1}
+.x:hover{background:var(--ice-100);color:var(--blue-800)}
+.lightbox figure{margin:0;display:grid;gap:12px;justify-items:center}
+.lightbox img{max-width:min(1100px,94vw);max-height:80vh;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.lightbox figcaption{color:rgba(255,255,255,.97);font-weight:600;font-size:13.5px}
+.lightbox .x{top:14px;right:14px;background:rgba(255,255,255,.16);color:#fff;width:42px;height:42px}
+.lightbox .x:hover{background:rgba(255,255,255,.28);color:#fff}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="loc"><span class="dot"></span>충남 논산시 중앙로 464 논산타워 4~6층 · 논산 오거리</span>
+    <a href="tel:041-735-3535">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 3.5h3l1.5 4-1.8 1.3a12 12 0 0 0 5.5 5.5l1.3-1.8 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg>
+      24시간 입원 상담 041-735-3535
+    </a>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="논산경희한방병원 처음으로">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22.2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width=".6" opacity=".5"/>
+        <text x="24" y="25" text-anchor="middle" dominant-baseline="middle" font-family="Pretendard, sans-serif" font-size="13" font-weight="700" fill="currentColor">경희</text>
+      </svg>
+      <span class="brand-text">
+        <strong>논산경희한방병원</strong>
+        <small>NONSAN KYUNGHEE KOREAN MEDICINE HOSPITAL</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="primaryNav" aria-label="주요 메뉴">
+      <a href="#about">병원 소개</a>
+      <a href="#doctors">의료진</a>
+      <a href="#care">진료 안내</a>
+      <a href="#pain">통증클리닉</a>
+      <a href="#hours">진료 시간</a>
+      <a href="#stay">입원·시설</a>
+      <a href="#meals">식단·주차</a>
+      <a href="#location">오시는 길</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="tel-mini" href="tel:041-735-3535">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 3.5h3l1.5 4-1.8 1.3a12 12 0 0 0 5.5 5.5l1.3-1.8 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg>
+        041-735-3535
+      </a>
+      <a class="btn btn-primary" href="#cta">상담 안내</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="primaryNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        메뉴
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-stage">
+      <div class="hero-media" role="img" aria-label="논산경희한방병원 로비 전경"></div>
+      <div class="hero-chips" aria-hidden="true">
+        <span class="hero-chip"><span class="dot"></span>60병상 한방병원</span>
+        <span class="hero-chip"><span class="dot"></span>24시간 입원 상담</span>
+      </div>
+    </div>
+    <div class="hero-wrap">
+      <div class="hero-card">
+        <span class="eyebrow">60병상 한방병원 · 양·한방 협진</span>
+        <h1>입원이 필요한 순간,<br><span class="accent">논산 경희한방병원</span></h1>
+        <p class="sub">한의원이 아닌 60병상 한방병원입니다. 진단부터 치료, 입원까지 같은 건물 안에서 이어지도록 4층 진료실과 6층 입원실을 함께 운영합니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-blue" href="tel:041-735-3535">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 3.5h3l1.5 4-1.8 1.3a12 12 0 0 0 5.5 5.5l1.3-1.8 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg>
+            전화 상담 041-735-3535
+          </a>
+          <a class="btn btn-soft" href="#location">오시는 길</a>
+        </div>
+        <div class="hero-facts">
+          <div><b>WARD</b><span>60병상 · 2~4인실</span></div>
+          <div><b>OPEN 24H</b><span>24시간·주말 입원 상담</span></div>
+          <div><b>ROOM</b><span>개인 TV·냉장고·전동침대</span></div>
+          <div><b>PARKING</b><span>최대 4시간 무료 주차</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 ABOUT -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">01 · 병원 소개</span>
+          <h2>한의원이 아닌,<br>60병상 한방병원입니다</h2>
+          <p class="lead">논산 오거리 논산타워 4~6층에 60병상 규모의 입원 병동을 운영합니다. 외래 진료에서 끝나지 않고, 입원이 필요한 환자가 같은 건물에서 진단과 치료, 회복까지 이어갈 수 있도록 4층 진료실과 6층 입원실을 함께 두었습니다.</p>
+          <p class="lead">X-ray 등 양방 검사와 한방 치료를 함께 보는 양·한방 협진 체계로, 수술 후 회복이나 교통사고 후유증처럼 경과를 지켜봐야 하는 경우에도 입원 상태에서 진료를 이어갑니다.</p>
+        </div>
+        <div class="split-media">
+          <div class="frame">
+            <img src="assets/entrance.jpg" alt="논산경희한방병원 정문, 유리출입문과 병원 간판" width="1000" height="1000" loading="lazy">
+            <div class="stat-float">
+              <b>60병상</b>
+              <span>2~4인실 · 4·6층 입원실</span>
+            </div>
+          </div>
+          <p class="photo-cap">병원 정문 · 논산타워 4층</p>
+        </div>
+      </div>
+
+      <div class="ward">
+        <div class="ward-head">
+          <span class="ward-eyebrow">60병상 입원실</span>
+          <p class="ward-hint">2~4인실 병실 내부와 4·6층 입원실 복도입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+        </div>
+        <div class="ward-grid">
+          <button type="button" data-img="assets/bedroom.jpg" data-cap="입원실 · 전동침대 · 개인 TV · 냉장고">
+            <img src="assets/bedroom.jpg" alt="입원실 내부, 전동침대와 병상 테이블, 개인 TV" width="1000" height="1000" loading="lazy">
+            <span class="cap">입원실 내부</span>
+          </button>
+          <button type="button" data-img="assets/ward-2bed.jpg" data-cap="2~4인실 병실 · 병상마다 커튼으로 칸을 나눕니다">
+            <img src="assets/ward-2bed.jpg" alt="2~4인실 입원실 내부, 병상과 커튼, 창가" width="1000" height="1000" loading="lazy">
+            <span class="cap">2~4인실</span>
+          </button>
+          <button type="button" data-img="assets/corridor6f.jpg" data-cap="6층 입원실 복도 · 601~613호">
+            <img src="assets/corridor6f.jpg" alt="6층 입원실 복도, 602·603호 출입구와 손잡이" width="1000" height="1000" loading="lazy">
+            <span class="cap">6층 입원실 복도</span>
+          </button>
+          <button type="button" data-img="assets/ward-corridor.jpg" data-cap="4층 입원실 401~409호 출입구">
+            <img src="assets/ward-corridor.jpg" alt="4층 입원실 401~409호 복도" width="1000" height="1000" loading="lazy">
+            <span class="cap">4층 입원실</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="diff-grid">
+        <article class="diff">
+          <button class="diff-media" type="button" data-img="assets/xray.jpg" data-cap="X-ray 촬영실 · 진단과 검사">
+            <img src="assets/xray.jpg" alt="X-ray 촬영실, 촬영 테이블과 X-ray 장비" width="1000" height="1000" loading="lazy">
+          </button>
+          <div class="diff-body">
+            <span class="num">01 / DIAGNOSIS</span>
+            <h3>진단 · 양방 협진</h3>
+            <p>X-ray 촬영이 가능해 한방 진료와 함께 영상으로 상태를 확인합니다. 진료실과 입원실이 같은 건물에 있어 검사와 치료가 이어집니다.</p>
+          </div>
+        </article>
+        <article class="diff">
+          <button class="diff-media" type="button" data-img="assets/treatment.jpg" data-cap="도수치료실 · 손으로 하는 도수치료">
+            <img src="assets/treatment.jpg" alt="도수치료실에서 물리치료사가 도수치료를 시행하는 모습" width="1000" height="1000" loading="lazy">
+          </button>
+          <div class="diff-body">
+            <span class="num">02 / TREATMENT</span>
+            <h3>치료 · 도수치료와 체외충격파</h3>
+            <p>건강보험·자보 도수치료를 시행하고, 체외충격파와 추나·약침 등 한방 치료를 함께 합니다. 환자 상태에 따라 치료 방향을 정합니다.</p>
+          </div>
+        </article>
+        <article class="diff">
+          <button class="diff-media" type="button" data-img="assets/ward-2bed.jpg" data-cap="입원실 · 60병상 2~4인실">
+            <img src="assets/ward-2bed.jpg" alt="2~4인실 입원실 내부" width="1000" height="1000" loading="lazy">
+          </button>
+          <div class="diff-body">
+            <span class="num">03 / ADMISSION</span>
+            <h3>입원 · 60병상 2~4인실</h3>
+            <p>개인 TV와 냉장고, 전동침대를 갖춘 병실에서 입원 치료를 받으실 수 있습니다. 24시간·주말 입원 상담이 가능합니다.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 DOCTORS -->
+  <section class="sec sec--ice" id="doctors">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">02 · 의료진</span>
+        <h2>한방과 양방, 두 진료가 함께 봅니다</h2>
+        <p class="lead">한방 진료와 양방 진료를 나눠 보지 않고, 한 환자의 상태를 두 진료가 함께 확인합니다. 입원 중에도 담당 진료와 협진이 이어집니다.</p>
+      </div>
+
+      <div class="docs">
+        <article class="doc">
+          <div class="doc-top">
+            <button class="doc-photo" type="button" data-img="assets/doctor-jo.jpg" data-cap="조은모 병원장 · 한의사" aria-label="조은모 병원장 사진 크게 보기">
+              <img src="assets/doctor-jo.jpg" alt="조은모 병원장" width="600" height="600" loading="lazy">
+            </button>
+            <div>
+              <h3>조은모</h3>
+              <p class="role">병원장 · 한의사</p>
+            </div>
+          </div>
+          <p class="about">한방 진료와 입원 환자 진료를 함께 봅니다. 환자 상태에 맞춰 침·약침·추나와 한방 물리요법을 조합합니다.</p>
+          <div class="chips">
+            <span class="chip">한방 진료</span>
+            <span class="chip">추나·약침</span>
+            <span class="chip">입원 치료</span>
+          </div>
+        </article>
+
+        <article class="doc">
+          <div class="doc-top">
+            <button class="doc-photo" type="button" data-img="assets/doctor-lim.jpg" data-cap="임채명 원장 · 가정의학과 전문의" aria-label="임채명 원장 사진 크게 보기">
+              <img src="assets/doctor-lim.jpg" alt="임채명 원장" width="600" height="600" loading="lazy">
+            </button>
+            <div>
+              <h3>임채명</h3>
+              <p class="role">원장 · 가정의학과 전문의</p>
+            </div>
+          </div>
+          <p class="about">양방 진료로 입원 환자의 전반적인 상태를 함께 살핍니다. 한방 치료와 병행이 필요한 경우 협진으로 진료합니다.</p>
+          <div class="chips">
+            <span class="chip">양·한방 협진</span>
+            <span class="chip">가정의학과 진료</span>
+            <span class="chip">입원 환자 관리</span>
+          </div>
+        </article>
+      </div>
+
+      <p class="doc-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.6"/></svg>
+        진료 일정과 담당 의료진은 방문일 기준으로 달라질 수 있습니다. 원무과(041-735-3535)로 확인해 주세요.
+      </p>
+    </div>
+  </section>
+
+  <!-- 03 CARE -->
+  <section class="sec" id="care">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">03 · 진료 안내</span>
+        <h2>입원부터 통원 치료까지</h2>
+        <p class="lead">교통사고와 산재, 수술 후 회복, 만성 통증까지. 지금 상태에 맞는 진료를 상담으로 정합니다.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="진료 분야">
+        <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" tabindex="0">입원 치료</button>
+        <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">교통사고·산재</button>
+        <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">수술 후 재활</button>
+        <button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">도수치료·체외충격파</button>
+        <button class="tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1">추나·약침</button>
+        <button class="tab" role="tab" id="tab-6" aria-controls="panel-6" aria-selected="false" tabindex="-1">영양수액</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+        <div class="panel-grid">
+          <div>
+            <h3>입원 치료</h3>
+            <p class="desc">수술이나 사고 이후 집에서 관리하기 어려운 시기에, 병실에서 진료와 간호를 이어갑니다. 60병상 규모로 2~4인실을 운영합니다.</p>
+            <ul class="checks">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>60병상 규모 · 2~4인실</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>병실마다 개인 TV · 개인 냉장고 · 전동침대</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>24시간·주말 입원 상담</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>입원 기간 한방 치료와 양방 협진 병행</li>
+            </ul>
+          </div>
+          <figure class="figure">
+            <img src="assets/bedroom.jpg" alt="개인 TV와 냉장고, 전동침대를 갖춘 입원실" width="1000" height="1000" loading="lazy">
+            <figcaption>입원실 · 개인 TV · 냉장고 · 전동침대</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>
+        <div class="panel-grid">
+          <div>
+            <h3>교통사고·산재</h3>
+            <p class="desc">사고 뒤 목과 허리 통증으로 통원이 어려울 때 입원 치료를 상담합니다. 자동차보험 도수치료와 건강보험 도수치료를 모두 시행합니다.</p>
+            <ul class="checks">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>자보(자동차보험) 도수치료 시행</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>건강보험 도수치료 시행</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>사고 후 경과 관찰과 물리치료</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>산재 환자 진료·입원 상담</li>
+            </ul>
+          </div>
+          <figure class="figure">
+            <img src="assets/entrance-door.jpg" alt="논산경희한방병원 정문 출입문" width="1000" height="1000" loading="lazy">
+            <figcaption>정문 · 논산타워 4층</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>
+        <div class="panel-grid">
+          <div>
+            <h3>수술 후 재활</h3>
+            <p class="desc">척추·관절 수술 뒤 회복기에는 통증 관리와 움직임 회복을 함께 봐야 합니다. 입원 상태에서 도수치료와 한방 치료를 병행합니다.</p>
+            <ul class="checks">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>수술 후 회복기 입원 치료</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>도수치료 · 한방 물리요법 병행</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>X-ray로 경과 확인</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>퇴원 후 외래 진료로 이어지는 관리</li>
+            </ul>
+          </div>
+          <figure class="figure">
+            <img src="assets/xray.jpg" alt="X-ray 촬영실, 수술 후 경과 확인" width="1000" height="1000" loading="lazy">
+            <figcaption>X-ray로 경과 확인</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0" hidden>
+        <div class="panel-grid">
+          <div>
+            <h3>도수치료·체외충격파</h3>
+            <p class="desc">손으로 하는 도수치료와 체외충격파로 근육과 관절의 긴장, 통증을 다룹니다. 냉각치료까지 통증클리닉에서 함께 진행하며, 물리치료사가 환자 상태를 확인하며 시행합니다.</p>
+            <ul class="checks">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>건강보험 도수치료 시행</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>자보 도수치료 시행</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>체외충격파 치료</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>냉각치료·CPM·견인치료 병행</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>입원·통원 모두 상담 가능</li>
+            </ul>
+            <a class="tx-link" href="#pain" style="margin-top:22px;font-size:13.4px">통증클리닉 치료 설명 보기 →</a>
+          </div>
+          <figure class="figure">
+            <img src="assets/treatment.jpg" alt="도수치료실에서 물리치료사가 도수치료를 시행하는 모습" width="1000" height="1000" loading="lazy">
+            <figcaption>도수치료실</figcaption>
+          </figure>        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" tabindex="0" hidden>
+        <div class="panel-grid">
+          <div>
+            <h3>추나·약침</h3>
+            <p class="desc">한방 치료로 척추와 관절의 정렬, 통증을 함께 살핍니다. 진료 후 환자 상태에 맞는 치료를 조합합니다.</p>
+            <ul class="checks">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>추나요법</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>약침·침 치료</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>한방 물리요법</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>도수치료와 병행 상담</li>
+            </ul>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+              <path d="M50 14c-7 12 7 18 0 30s7 18 0 30 7 10 0 12"/>
+              <path d="M42 24h16M41 38h18M42 52h16M41 66h18M44 80h12" opacity=".55"/>
+              <path d="M80 22 58 56"/>
+              <circle cx="58" cy="56" r="2.4" fill="currentColor"/>
+              <path d="M80 22l4-3" opacity=".7"/>
+            </svg>
+            <span>CHUNA · PHARMACOPUNCTURE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-6" aria-labelledby="tab-6" tabindex="0" hidden>
+        <div class="panel-grid">
+          <div>
+            <h3>영양수액</h3>
+            <p class="desc">영양수액은 월요일·수요일·금요일 오전에 시행합니다. 진행 여부와 시간은 외래 진료와 함께 안내해 드립니다.</p>
+            <ul class="checks">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>월 · 수 · 금 오전 시행</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>외래 진료와 함께 상담</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>원무과 문의 041-735-3535</li>
+            </ul>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="36" y="16" width="28" height="44" rx="8"/>
+              <path d="M50 60v18M42 82h16"/>
+              <path d="M36 34h28" opacity=".6"/>
+              <path d="M44 26h12" opacity=".6"/>
+              <circle cx="50" cy="44" r="4" opacity=".7"/>
+            </svg>
+            <span>NUTRITION · IV THERAPY</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="care-note">진료 항목과 치료 진행 여부는 환자 상태에 따라 달라질 수 있습니다. 자세한 안내는 전화(041-735-3535)로 문의해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- 04 PAIN CLINIC -->
+  <section class="sec sec--ice" id="pain">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">04 · 통증클리닉</span>
+        <h2>통증클리닉에서<br>도수·충격파·냉각치료까지</h2>
+        <p class="lead">통증클리닉에서 도수치료·체외충격파·냉각치료를 비롯해 통증치료·CPM치료·견인치료를 함께 운영합니다. 진료로 상태를 확인한 뒤, 환자에게 필요한 치료를 조합해 진행합니다.</p>
+      </div>
+
+      <div class="chips tx-chips">
+        <span class="chip">도수치료</span>
+        <span class="chip">체외충격파 치료</span>
+        <span class="chip">냉각치료</span>
+        <span class="chip">통증치료</span>
+        <span class="chip">CPM치료</span>
+        <span class="chip">견인치료</span>
+      </div>
+
+      <div class="tx-grid">
+        <article class="tx">
+          <button class="tx-media" type="button" data-img="assets/pain-clinic.jpg" data-cap="통증클리닉 안내 · 도수치료·냉각치료·통증치료·CPM치료·견인치료">
+            <img src="assets/pain-clinic.jpg" alt="통증클리닉 안내 표지판과 도수치료실 출입구" width="1000" height="1000" loading="lazy">
+            <span class="cap">통증클리닉 안내</span>
+          </button>
+          <div class="tx-body">
+            <span class="num">01 / PAIN CLINIC</span>
+            <h3>통증클리닉</h3>
+            <p class="desc">목과 어깨, 허리 통증부터 사고 후 통증까지 한자리에서 봅니다. 진료를 본 뒤 바로 이어서 치료받을 수 있도록 진료실과 치료실을 함께 두었습니다.</p>
+            <dl class="tx-facts">
+              <div><dt>대상</dt><dd>목·어깨·허리 통증, 사고 후 통증</dd></div>
+              <div><dt>진행</dt><dd>진료 후 치료 프로그램 결정</dd></div>
+              <div><dt>운영</dt><dd>도수·냉각·통증·CPM·견인치료</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="tx">
+          <button class="tx-media" type="button" data-img="assets/manual-therapy.jpg" data-cap="도수치료 · 물리치료사가 손으로 관절과 근육을 조작합니다">
+            <img src="assets/manual-therapy.jpg" alt="물리치료사가 환자의 허리와 골반에 손을 대고 도수치료를 하는 모습" width="1000" height="1000" loading="lazy">
+            <span class="cap">도수치료</span>
+          </button>
+          <div class="tx-body">
+            <span class="num">02 / MANUAL</span>
+            <h3>도수치료</h3>
+            <p class="desc">숙련된 물리치료사가 손으로 관절과 근육을 직접 조작해 정렬을 바로잡고 긴장을 풀어갑니다. 관절의 가동성과 안정성 회복, 근육 긴장 완화를 함께 봅니다.</p>
+            <dl class="tx-facts">
+              <div><dt>대상</dt><dd>관절·근육 긴장, 수술 후 회복, 사고 후유증</dd></div>
+              <div><dt>시행</dt><dd>회당 30분 기준, 물리치료사가 직접</dd></div>
+              <div><dt>보험</dt><dd>건강보험·자동차보험 도수치료</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="tx">
+          <button class="tx-media" type="button" data-img="assets/shockwave.jpg" data-cap="체외충격파 치료기 · 부위와 강도를 상태에 맞춰 조절합니다">
+            <img src="assets/shockwave.jpg" alt="체외충격파 치료기와 어플리케이터" width="1000" height="1000" loading="lazy">
+            <span class="cap">체외충격파 치료기</span>
+          </button>
+          <div class="tx-body">
+            <span class="num">03 / SHOCKWAVE</span>
+            <h3>체외충격파</h3>
+            <p class="desc">힘줄과 인대, 근육처럼 손상된 조직에 강한 에너지를 전달해 통증을 줄이고 조직 재생을 돕는 비수술 치료입니다. 수술 없이 통증을 다루는 방법으로, 부위와 강도는 상태에 맞춰 조절합니다.</p>
+            <dl class="tx-facts">
+              <div><dt>대상</dt><dd>어깨·팔꿈치·무릎·발목의 힘줄·인대 통증</dd></div>
+              <div><dt>시행</dt><dd>통증 부위에 충격 에너지 전달</dd></div>
+              <div><dt>특징</dt><dd>비침습·비수술 치료</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="tx">
+          <button class="tx-media" type="button" data-img="assets/cooling.jpg" data-cap="통증클리닉 치료실 · 오른쪽 냉각치료기">
+            <img src="assets/cooling.jpg" alt="통증클리닉 치료실, 견인기와 체외충격파 치료기, 냉각치료기" width="1000" height="1000" loading="lazy">
+            <span class="cap">통증클리닉 치료실 · 냉각치료기</span>
+          </button>
+          <div class="tx-body">
+            <span class="num">04 / COOLING</span>
+            <h3>냉각치료</h3>
+            <p class="desc">차가운 자극으로 통증 부위를 식히는 물리치료입니다. 부기와 열감이 있는 급성기 통증 부위에 적용하며, 통증클리닉에서 다른 치료와 함께 진행합니다.</p>
+            <dl class="tx-facts">
+              <div><dt>대상</dt><dd>부종·열감이 동반된 통증 부위</dd></div>
+              <div><dt>시행</dt><dd>냉각치료기로 부위에 냉자극</dd></div>
+              <div><dt>안내</dt><dd>시간·강도는 진료 후 결정</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+
+      <div class="ins">
+        <div>
+          <span class="ins-label">도수치료 급여 안내</span>
+          <h3>도수치료는 건강보험 관리급여로<br>받으실 수 있습니다</h3>
+          <p>2026년 7월 1일부터 도수치료가 건강보험 관리급여로 전환되었습니다. 2주 이상 경과하고 최소 4회 이상인 경우, 기본 물리치료를 먼저 시행한 뒤 도수치료를 진행합니다. 자동차보험(자보) 도수치료도 함께 시행합니다.</p>
+        </div>
+        <div>
+          <table class="ins-table">
+            <caption class="sr-only" style="position:absolute;left:-9999px">도수치료 급여 기준</caption>
+            <tbody>
+              <tr>
+                <th scope="row">건강보험</th>
+                <td>주 2회 · 연 15회<br><small style="color:var(--muted);font-weight:500">최대 연 24회</small></td>
+              </tr>
+              <tr>
+                <th scope="row">자동차보험</th>
+                <td>사고당 주 2회 · 총 15회</td>
+              </tr>
+              <tr>
+                <th scope="row">본인부담</th>
+                <td>95%<br><small style="color:var(--muted);font-weight:500">30분 기준 회당 수가 43,850원</small></td>
+              </tr>
+              <tr>
+                <th scope="row">시행 조건</th>
+                <td>2주 이상 경과 · 최소 4회<br><small style="color:var(--muted);font-weight:500">기본 물리치료 후 시행</small></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="ins-foot">병원 게시 안내(2026년 7월 기준)를 옮긴 내용입니다. 치료 횟수와 본인부담금은 진료 내용과 보험 종류에 따라 달라질 수 있으니 원무과(041-735-3535)로 확인해 주세요.</p>
+        </div>
+      </div>
+
+      <p class="care-note">도수치료·체외충격파·냉각치료는 진료 후 환자 상태에 따라 시행 여부와 횟수를 정합니다. 입원·통원 모두 상담할 수 있고, 비용과 보험 적용은 원무과(041-735-3535)로 확인해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- 05 HOURS + FLOORS -->
+  <section class="sec sec--hours" id="hours">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">05 · 진료 시간 &amp; 층별 안내</span>
+        <h2>365일 진료,<br>입원 상담은 24시간</h2>
+        <p class="lead">외래 진료 시간은 아래와 같습니다. 일요일은 오전 예약 진료로 운영하며, 입원 상담은 시간과 관계없이 전화로 받습니다.</p>
+      </div>
+
+      <div class="hours-grid">
+        <div class="hours-card">
+          <table class="hours-table">
+            <caption class="sr-only" style="position:absolute;left:-9999px">진료 시간</caption>
+            <tbody>
+              <tr>
+                <th scope="row">평일</th>
+                <td><em>09:00 – 18:00</em><small>점심시간 12:30 – 13:30</small></td>
+              </tr>
+              <tr>
+                <th scope="row">토요일</th>
+                <td><em>09:00 – 14:00</em></td>
+              </tr>
+              <tr>
+                <th scope="row">일요일</th>
+                <td>오전 예약 진료</td>
+              </tr>
+              <tr>
+                <th scope="row">공휴일</th>
+                <td><em>09:00 – 14:00</em></td>
+              </tr>
+              <tr>
+                <th scope="row">입원 상담</th>
+                <td><em>24시간</em><small>주말·공휴일 포함</small></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="badge24">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></svg>
+            <div>
+              <b>24시간 입원 상담</b>
+              <span>진료 시간이 지나도 입원이 필요하면 041-735-3535로 연락해 주세요.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="floors">
+          <div class="floor">
+            <b>4F</b>
+            <div>
+              <strong>원무과 · 진료실 · 한방요법실</strong>
+              <span>입원실 401~409 · 접수와 수납, 외래 진료</span>
+            </div>
+          </div>
+          <div class="floor">
+            <b>6F</b>
+            <div>
+              <strong>입원실 · 간호사실 · 구내식당</strong>
+              <span>입원실 601~613 · 입원 생활과 식사</span>
+            </div>
+          </div>
+          <div class="floor">
+            <b>4~6F</b>
+            <div>
+              <strong>논산타워 · 논산 오거리</strong>
+              <span>중앙로 464 · 건물 주차장 최대 4시간 무료</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="hours-foot">진료 시간은 병원 사정에 따라 달라질 수 있습니다. 방문 전 전화로 확인하시면 대기 시간을 줄일 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- 06 STAY -->
+  <section class="sec" id="stay">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">06 · 입원·시설</span>
+        <h2>입원 생활이 편하도록</h2>
+        <p class="lead">병실마다 개인 TV와 냉장고, 전동침대를 두었습니다. 6층 구내식당에서 식사를 준비하고, 건물 주차장은 최대 4시간 무료입니다.</p>
+      </div>
+
+      <div class="feat-grid">
+        <article class="feat">
+          <button class="feat-media" type="button" data-img="assets/ward-2bed.jpg" data-cap="60병상 · 2~4인실 입원실">
+            <img src="assets/ward-2bed.jpg" alt="2~4인실 입원실, 병상과 커튼" width="1000" height="1000" loading="lazy">
+          </button>
+          <div class="feat-body">
+            <b>60병상 · 2~4인실</b><span>4층과 6층에 입원실 운영</span>
+          </div>
+        </article>
+        <article class="feat">
+          <button class="feat-media" type="button" data-img="assets/bed-tv.jpg" data-cap="병상마다 개인 TV">
+            <img src="assets/bed-tv.jpg" alt="병상을 향해 달린 개인 TV 화면" width="1000" height="1000" loading="lazy">
+          </button>
+          <div class="feat-body">
+            <b>개인 TV</b><span>병상마다 개인 화면</span>
+          </div>
+        </article>
+        <article class="feat">
+          <button class="feat-media" type="button" data-img="assets/bed-fridge.jpg" data-cap="병실마다 비치된 개인 냉장고">
+            <img src="assets/bed-fridge.jpg" alt="병상 옆 개인 냉장고와 협탁" width="1000" height="1000" loading="lazy">
+          </button>
+          <div class="feat-body">
+            <b>개인 냉장고</b><span>병실마다 비치</span>
+          </div>
+        </article>
+        <article class="feat">
+          <button class="feat-media" type="button" data-img="assets/bed-frame.jpg" data-cap="전동침대 · 각도 조절 리모컨">
+            <img src="assets/bed-frame.jpg" alt="각도 조절 리모컨이 달린 전동침대" width="1000" height="1000" loading="lazy">
+          </button>
+          <div class="feat-body">
+            <b>전동침대</b><span>각도 조절이 되는 병상</span>
+          </div>
+        </article>
+        <article class="feat">
+          <button class="feat-media" type="button" data-img="assets/dining.jpg" data-cap="6층 구내식당 · 식사 공간">
+            <img src="assets/dining.jpg" alt="6층 구내식당 테이블과 의자" width="1000" height="1000" loading="lazy">
+          </button>
+          <div class="feat-body">
+            <b>구내식당</b><span>6층에서 식사 준비</span>
+          </div>
+        </article>
+        <article class="feat">
+          <button class="feat-media" type="button" data-img="assets/parking.jpg" data-cap="건물 주차장 · 최대 4시간 무료">
+            <img src="assets/parking.jpg" alt="논산타워 건물 주차장" width="1000" height="1000" loading="lazy">
+          </button>
+          <div class="feat-body">
+            <b>최대 4시간 무료 주차</b><span>건물 주차장 이용</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <button type="button" data-img="assets/entrance.jpg" data-cap="정문 · 논산타워 4층">
+          <img src="assets/entrance.jpg" alt="병원 정문, 유리출입문과 간판" loading="lazy" width="1000" height="1000">
+          <span class="cap">정문</span>
+        </button>
+        <button type="button" data-img="assets/lobby-counter.jpg" data-cap="4층 로비 · 원무과">
+          <img src="assets/lobby-counter.jpg" alt="원무과 접수 공간" loading="lazy" width="1000" height="1000">
+          <span class="cap">로비 · 원무과</span>
+        </button>
+        <button type="button" data-img="assets/lounge.jpg" data-cap="진료 대기 공간">
+          <img src="assets/lounge.jpg" alt="진료 대기 공간" loading="lazy" width="1000" height="1000">
+          <span class="cap">대기 공간</span>
+        </button>
+        <button type="button" data-img="assets/bedroom.jpg" data-cap="입원실 · 전동침대 · 개인 TV · 냉장고">
+          <img src="assets/bedroom.jpg" alt="입원실" loading="lazy" width="1000" height="1000">
+          <span class="cap">입원실</span>
+        </button>
+        <button type="button" data-img="assets/ward-2bed.jpg" data-cap="2~4인실 병실">
+          <img src="assets/ward-2bed.jpg" alt="2~4인실 입원실" loading="lazy" width="1000" height="1000">
+          <span class="cap">2~4인실</span>
+        </button>
+        <button type="button" data-img="assets/ward-corridor.jpg" data-cap="4층 입원실 401~409">
+          <img src="assets/ward-corridor.jpg" alt="4층 입원실 복도" loading="lazy" width="1000" height="1000">
+          <span class="cap">4층 입원실</span>
+        </button>
+        <button type="button" data-img="assets/corridor6f.jpg" data-cap="6층 입원실 복도">
+          <img src="assets/corridor6f.jpg" alt="6층 입원실 복도" loading="lazy" width="1000" height="1000">
+          <span class="cap">6층 입원실</span>
+        </button>
+        <button type="button" data-img="assets/xray.jpg" data-cap="X-ray 촬영실">
+          <img src="assets/xray.jpg" alt="X-ray 촬영실" loading="lazy" width="1000" height="1000">
+          <span class="cap">X-ray 촬영실</span>
+        </button>
+        <button type="button" data-img="assets/treatment.jpg" data-cap="도수치료실">
+          <img src="assets/treatment.jpg" alt="도수치료실" loading="lazy" width="1000" height="1000">
+          <span class="cap">도수치료실</span>
+        </button>
+        <button type="button" data-img="assets/dining.jpg" data-cap="6층 구내식당">
+          <img src="assets/dining.jpg" alt="구내식당" loading="lazy" width="1000" height="1000">
+          <span class="cap">구내식당</span>
+        </button>
+        <button type="button" data-img="assets/parking.jpg" data-cap="건물 주차장 · 최대 4시간 무료">
+          <img src="assets/parking.jpg" alt="건물 주차장" loading="lazy" width="1000" height="1000">
+          <span class="cap">주차장</span>
+        </button>
+        <button type="button" data-img="assets/hero-lobby.jpg" data-cap="로비 전경">
+          <img src="assets/hero-lobby.jpg" alt="로비 전경" loading="lazy" width="1600" height="900">
+          <span class="cap">로비 전경</span>
+        </button>
+      </div>
+
+      <div class="meal-block" id="meals">
+        <h3>구내식당 식단</h3>
+        <p class="hint">6층 구내식당에서 준비한 식사입니다. 촬영일 기준 실제 제공된 식단 예시입니다.</p>
+        <div class="meals">
+          <figure>
+            <img src="assets/meal-1.jpg" alt="구내식당 식단 예시 1" loading="lazy" width="1000" height="1000">
+            <figcaption>밥 · 국 · 생선구이</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/meal-2.jpg" alt="구내식당 식단 예시 2" loading="lazy" width="1000" height="1000">
+            <figcaption>잡곡밥 · 전 · 나물</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/meal-3.jpg" alt="구내식당 식단 예시 3" loading="lazy" width="1000" height="1000">
+            <figcaption>제육볶음 · 김치 · 나물</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/meal-4.jpg" alt="구내식당 식단 예시 4" loading="lazy" width="1000" height="1000">
+            <figcaption>닭볶음 · 콩나물국 · 샐러드</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="park" id="parking">
+        <b>주차 안내</b>
+        <p>건물 주차장을 이용하실 수 있으며, 최대 4시간까지 무료입니다. 주차 등록과 이용 방법은 방문 시 원무과에 문의해 주세요.</p>
+        <span class="tag">최대 4시간 무료</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 LOCATION -->
+  <section class="sec sec--ice" id="location">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">07 · 오시는 길</span>
+        <h2>논산 오거리, 논산타워 4~6층</h2>
+      </div>
+
+      <div class="loc-grid">
+        <div class="loc-col">
+        <dl class="info">
+          <div class="info-row">
+            <dt>주소</dt>
+            <dd>충남 논산시 중앙로 464<br>논산타워 4~6층<small>논산 오거리 인근</small></dd>
+          </div>
+          <div class="info-row">
+            <dt>전화</dt>
+            <dd><a href="tel:041-735-3535">041-735-3535</a><small>입원 상담 24시간</small></dd>
+          </div>
+          <div class="info-row">
+            <dt>진료</dt>
+            <dd>평일 09:00–18:00 · 토·공휴일 09:00–14:00<small>일요일 오전 예약 진료 · 점심 12:30–13:30</small></dd>
+          </div>
+          <div class="info-row">
+            <dt>주차</dt>
+            <dd>건물 주차장 · 최대 4시간 무료</dd>
+          </div>
+        </dl>
+
+        <figure class="loc-photo">
+          <img src="assets/entrance-door.jpg" alt="논산경희한방병원 정문 출입문" width="1000" height="1000" loading="lazy">
+          <figcaption>정문 · 논산타워 4층 (엘리베이터 이용)</figcaption>
+        </figure>
+        </div>
+
+        <div class="loc-map">
+          <div class="map-card">
+            <iframe src="embed/googlemap/36.2045406,127.0854924,16" title="논산경희한방병원 위치 지도" loading="lazy"></iframe>
+            <div class="map-foot">
+              <span>충남 논산시 중앙로 464 논산타워</span>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=36.2045406,127.0854924" target="_blank" rel="noopener">
+                지도에서 크게 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="cta">
+    <div class="wrap inner">
+      <span class="eyebrow">상담 안내</span>
+      <h2>입원·진료 상담은 전화로 편하게</h2>
+      <a class="tel" href="tel:041-735-3535">041-735-3535</a>
+      <p class="note">24시간 입원 상담 · 주말·공휴일 포함</p>
+      <div class="cta-actions">
+        <a class="btn btn-white" href="tel:041-735-3535">전화 상담</a>
+        <button class="btn btn-ghost" type="button" data-kakao>카카오톡 상담</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="fbrand">논산경희한방병원<small>NONSAN KYUNGHEE KOREAN MEDICINE HOSPITAL</small></div>
+        <p style="margin-top:12px">충남 논산시 중앙로 464 논산타워 4~6층<br>대표전화 <a href="tel:041-735-3535">041-735-3535</a></p>
+      </div>
+      <div>
+        <h4>진료 시간</h4>
+        <ul class="footer-list">
+          <li>평일 09:00–18:00 <span style="color:#526884;font-weight:500">(점심 12:30–13:30)</span></li>
+          <li>토요일·공휴일 09:00–14:00</li>
+          <li>일요일 오전 예약 진료</li>
+        </ul>
+      </div>
+      <div>
+        <h4>바로가기</h4>
+        <ul class="footer-list">
+          <li><a href="#care">진료 안내</a></li>
+          <li><a href="#stay">입원·시설</a></li>
+          <li><a href="#location">오시는 길</a></li>
+          <li><button class="link-btn" type="button" id="noticeReopen">공지 다시 보기</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="year">2026</span> 논산경희한방병원. All rights reserved.</span>
+      <span>입원 상담 24시간 · 041-735-3535</span>
+    </div>
+  </div>
+</footer>
+
+<div class="fab-stack">
+  <a class="fab tel" href="tel:041-735-3535">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 3.5h3l1.5 4-1.8 1.3a12 12 0 0 0 5.5 5.5l1.3-1.8 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg>
+    전화 상담
+  </a>
+  <button class="fab kakao" type="button" data-kakao>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.6 4 5.9l-1 3.6c-.1.4.3.7.7.5l4.1-2.7c.4 0 .7.1 1.1.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.5 12 3.5Z"/></svg>
+    카톡 상담
+  </button>
+  <button class="fab top" type="button" id="toTop" aria-label="맨 위로">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+</div>
+
+<div class="mobile-bar">
+  <a class="mb-tel" href="tel:041-735-3535">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 3.5h3l1.5 4-1.8 1.3a12 12 0 0 0 5.5 5.5l1.3-1.8 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg>
+    전화 상담
+  </a>
+  <button class="mb-kakao" type="button" data-kakao>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5c-4.9 0-8.9 3.1-8.9 6.9 0 2.4 1.6 4.6 4 5.9l-1 3.6c-.1.4.3.7.7.5l4.1-2.7c.4 0 .7.1 1.1.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.5 12 3.5Z"/></svg>
+    카톡 상담
+  </button>
+</div>
+
+<!-- 카카오톡 안내 -->
+<div class="modal" id="kakaoModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="kakaoTitle">
+    <button class="x" type="button" id="kakaoClose" aria-label="닫기">×</button>
+    <h3 id="kakaoTitle">카카오톡 상담</h3>
+    <p>병원 카카오톡 채널/오픈채팅 링크가 연결될 예정입니다.<br><strong>041-735-3535</strong>로 바로 문의하실 수 있습니다.</p>
+    <div class="modal-actions">
+      <a class="btn btn-primary" href="tel:041-735-3535">전화 상담</a>
+      <button class="btn btn-line" type="button" id="kakaoClose2">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 첫 화면 공지 팝업 (내용은 script 의 NOTICE_CONFIG 에서 채워집니다) -->
+<div class="modal" id="noticeModal" hidden>
+  <div class="modal-card notice-card" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <button class="x" type="button" id="noticeClose" aria-label="닫기">×</button>
+    <span class="notice-badge" id="noticeBadge">병원 공지</span>
+    <h3 id="noticeTitle"></h3>
+    <div class="notice-body" id="noticeBody"></div>
+    <div class="modal-actions" id="noticeActions"></div>
+    <div class="notice-foot">
+      <button class="link-btn" type="button" id="noticeToday">오늘 하루 보지 않기</button>
+      <button class="link-btn" type="button" id="noticeClose2">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 사진 크게 보기 -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="x" type="button" id="lbClose" aria-label="닫기">×</button>
+  <figure>
+    <img id="lbImg" src="" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
+
+<script>
+/* 카카오톡 채널 주소가 준비되면 여기에 넣어 주세요. 예: "https://pf.kakao.com/_xxxxxxx" */
+var KAKAO_CHANNEL_URL = "";
+
+/* ============================================================
+   첫 화면 공지 팝업 설정 — 이 값만 고치면 팝업이 바뀝니다.
+   · enabled : false 로 두면 팝업이 뜨지 않습니다(공지는 남아 있음).
+   · id      : 공지 고유 이름. 내용을 바꾸면 id 도 같이 바꾸세요
+               ('오늘 하루 보지 않기' 기록이 새로 시작됩니다).
+   · badge   : 제목 위 작은 배지 문구.
+   · title   : 팝업 제목. **...** 로 감싼 부분은 빨간색(.notice-red)으로 강조됩니다.
+   · lines    : 본문. '-' 로 시작하면 목록(•) 항목, 아니면 문단입니다.
+               **...** 로 감싼 부분은 굵게 강조되며, 전화번호처럼 줄이 나뉘면 안 되는
+               값에 쓰면 한 줄로 붙어 표시됩니다.
+   · cta     : 바로가기 버튼(없애려면 null).
+   ============================================================ */
+var NOTICE_CONFIG = {
+  enabled: true,
+  id: "2026-12-17-open",
+  badge: "병원 공지",
+  title: "**24시간** · 주말 입원 상담 안내",
+  lines: [
+    "논산경희한방병원은 양·한방 협진 60병상(2~4인실) 입원실을 운영하고 있습니다.",
+    "- 진료시간 외·주말 입원 문의: 6층 간호과 또는 **041-735-3535**",
+    "- 통증클리닉(도수 · 체외충격파 · 냉각 · CPM · 견인) 및 교통사고·산재·수술 후 재활 입원 상담",
+    "- 건물 지하주차장 최대 4시간 무료 주차"
+  ],
+  cta: { label: "전화 상담 (041-735-3535)", href: "tel:041-735-3535" },
+  todayKey: "khNoticeHideToday"   // localStorage 키 (직접 바꿀 일은 거의 없습니다)
+};
+
+(function(){
+  var header = document.getElementById('siteHeader');
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('primaryNav');
+  var toTop = document.getElementById('toTop');
+
+  /* header shadow + top button */
+  function onScroll(){
+    if(window.scrollY > 8){ header.classList.add('scrolled'); } else { header.classList.remove('scrolled'); }
+    if(window.scrollY > 700){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* mobile menu */
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.closest('a') && nav.classList.contains('open')){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function selectTab(tab){
+    tabs.forEach(function(t){
+      var on = (t === tab);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){ selectTab(tab); });
+    tab.addEventListener('keydown', function(e){
+      var i = tabs.indexOf(tab), next = null;
+      if(e.key === 'ArrowRight'){ next = tabs[(i+1)%tabs.length]; }
+      if(e.key === 'ArrowLeft'){ next = tabs[(i-1+tabs.length)%tabs.length]; }
+      if(e.key === 'Home'){ next = tabs[0]; }
+      if(e.key === 'End'){ next = tabs[tabs.length-1]; }
+      if(next){ e.preventDefault(); next.focus(); selectTab(next); }
+    });
+  });
+
+  /* kakao */
+  var modal = document.getElementById('kakaoModal');
+  var lastFocus = null;
+  document.querySelectorAll('[data-kakao]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(KAKAO_CHANNEL_URL){
+        var a = document.createElement('a');
+        a.href = KAKAO_CHANNEL_URL; a.target = '_blank'; a.rel = 'noopener';
+        document.body.appendChild(a); a.click(); a.remove();
+        return;
+      }
+      lastFocus = btn;
+      modal.hidden = false;
+      document.getElementById('kakaoClose').focus();
+    });
+  });
+  function closeKakao(){
+    modal.hidden = true;
+    if(lastFocus) lastFocus.focus();
+  }
+  document.getElementById('kakaoClose').addEventListener('click', closeKakao);
+  document.getElementById('kakaoClose2').addEventListener('click', closeKakao);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeKakao(); });
+
+  /* ---------- 첫 화면 공지 팝업 ---------- */
+  var notice = document.getElementById('noticeModal');
+  var noticeBadgeEl = document.getElementById('noticeBadge');
+  var noticeTitleEl = document.getElementById('noticeTitle');
+  var noticeBodyEl = document.getElementById('noticeBody');
+  var noticeActionsEl = document.getElementById('noticeActions');
+  var noticeReopen = document.getElementById('noticeReopen');
+  var noticeFocus = null;
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function escHtml(s){
+    return String(s).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; });
+  }
+  /* NOTICE_CONFIG 의 lines 를 팝업 본문으로 그림 */
+  function renderNotice(cfg){
+    noticeBadgeEl.textContent = cfg.badge || '';
+    noticeBadgeEl.hidden = !cfg.badge;
+    /* 제목도 본문과 같은 방식으로 이스케이프한 뒤 **...** 만 강조(빨간색)로 바꿈 */
+    noticeTitleEl.innerHTML = escHtml(cfg.title || '')
+      .replace(/\*\*(.+?)\*\*/g, '<span class="notice-red">$1</span>');
+    noticeBodyEl.innerHTML = '';
+    var ul = null;
+    (cfg.lines || []).forEach(function(raw){
+      var isItem = /^\s*[-•]\s*/.test(raw);
+      var html = escHtml(raw.replace(/^\s*[-•]\s*/, '')).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      if(isItem){
+        if(!ul){ ul = document.createElement('ul'); noticeBodyEl.appendChild(ul); }
+        var li = document.createElement('li');
+        li.innerHTML = html; ul.appendChild(li);
+      } else {
+        ul = null;
+        var p = document.createElement('p');
+        p.innerHTML = html; noticeBodyEl.appendChild(p);
+      }
+    });
+    noticeActionsEl.innerHTML = '';
+    if(cfg.cta){
+      var a = document.createElement('a');
+      a.className = 'btn btn-primary';
+      a.href = cfg.cta.href;
+      a.textContent = cfg.cta.label;
+      noticeActionsEl.appendChild(a);
+    }
+    noticeActionsEl.hidden = !cfg.cta;
+  }
+  function openNotice(){
+    if(!notice || !NOTICE_CONFIG.enabled) return;
+    noticeFocus = document.activeElement;
+    notice.hidden = false;
+    document.getElementById('noticeClose').focus();
+  }
+  function closeNotice(){
+    notice.hidden = true;
+    if(noticeFocus && noticeFocus.focus){ noticeFocus.focus(); }
+  }
+  /* '오늘 하루 보지 않기' 기록 읽기/저장 (날짜 + 공지 id) */
+  function noticeHiddenToday(){
+    try{
+      var v = JSON.parse(localStorage.getItem(NOTICE_CONFIG.todayKey) || 'null');
+      return !!v && v.date === todayStr() && v.id === NOTICE_CONFIG.id;
+    }catch(e){ return false; }
+  }
+  function hideNoticeToday(){
+    try{
+      localStorage.setItem(NOTICE_CONFIG.todayKey, JSON.stringify({ date: todayStr(), id: NOTICE_CONFIG.id }));
+    }catch(e){}
+  }
+  renderNotice(NOTICE_CONFIG);
+  document.getElementById('noticeClose').addEventListener('click', closeNotice);
+  document.getElementById('noticeClose2').addEventListener('click', closeNotice);
+  document.getElementById('noticeToday').addEventListener('click', function(){
+    hideNoticeToday();
+    closeNotice();
+  });
+  notice.addEventListener('click', function(e){ if(e.target === notice) closeNotice(); });
+  if(noticeReopen){ noticeReopen.addEventListener('click', openNotice); }
+  if(NOTICE_CONFIG.enabled && !noticeHiddenToday()){ openNotice(); }
+
+  /* gallery lightbox */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  /* 갤러리·60병상 스트립 어느 쪽을 눌러도 크게 보기 */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-img]');
+    if(!b) return;
+    lbImg.src = b.getAttribute('data-img');
+    lbImg.alt = b.getAttribute('data-cap') || '';
+    lbCap.textContent = b.getAttribute('data-cap') || '';
+    lb.hidden = false;
+    document.getElementById('lbClose').focus();
+  });
+  function closeLb(){ lb.hidden = true; lbImg.src = ''; }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    if(!lb.hidden) closeLb();
+    if(!notice.hidden) closeNotice();
+    if(!modal.hidden) closeKakao();
+  });
+
+  /* footer year */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* scroll spy */
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        links.forEach(function(a){
+          var on = a.getAttribute('href') === '#' + en.target.id;
+          if(on){ a.setAttribute('aria-current','true'); } else { a.removeAttribute('aria-current'); }
+        });
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
