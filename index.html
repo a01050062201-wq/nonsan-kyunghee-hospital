@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#EFF6FF">
-<meta name="description" content="논산 오거리 논산타워 4~6층, 60병상 한방병원. 양·한방 협진, 교통사고·산재, 수술 후 재활, 통증클리닉(도수치료·체외충격파·냉각치료), 추나·약침, 24시간·주말 입원 상담.">
+<meta name="description" content="논산 오거리 논산타워 4~6층, 60병상 한방병원. 양·한방 협진, 교통사고·산재, 수술 후 재활, 통증클리닉(도수치료·체외충격파·냉각치료), 추나·약침, 24시간·주말 입원 가능.">
 <title>논산경희한방병원</title>
 <!--
   논산경희한방병원 홈페이지 시안 (2026.12 · 화이트 프리미엄 리디자인)
@@ -49,6 +49,11 @@
   --line-soft:#EDF3FB;
   --gold:#C5A059;
   --gold-soft:#E6D3AE;
+  --hot:#DC2626;
+  --hot-dark:#B91C1C;
+  --hot-ink:#7F1D1D;
+  --hot-bg:#FEF2F2;
+  --hot-line:#FECACA;
   --bar-h:64px;
   --radius:18px;
   --radius-lg:24px;
@@ -151,6 +156,12 @@ section[id],div[id].meal-block,div[id].park,#cta{scroll-margin-top:86px}
 .hero-chips{position:absolute;left:clamp(14px,2.6vw,30px);top:clamp(14px,2.6vw,28px);display:flex;gap:8px;flex-wrap:wrap;z-index:2}
 .hero-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #FFFFFF;box-shadow:0 12px 26px -14px rgba(10,30,70,.55);font-size:13px;font-weight:800;color:var(--label);letter-spacing:.01em}
 .hero-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+.hero-chip--hot{background:var(--hot);border-color:var(--hot);color:#fff;box-shadow:0 14px 28px -12px rgba(220,38,38,.65)}
+.hero-chip--hot .dot{background:#fff}
+.hero-urgent{display:flex;align-items:center;gap:12px;margin-top:18px;padding:13px 16px;border:1px solid var(--hot-line);border-left:3px solid var(--hot);border-radius:14px;background:var(--hot-bg)}
+.hero-urgent svg{width:24px;height:24px;color:var(--hot);flex:none}
+.hero-urgent b{display:block;font-size:clamp(16px,2vw,19px);font-weight:800;color:var(--hot-dark);letter-spacing:-.02em;line-height:1.3}
+.hero-urgent span{display:block;font-size:clamp(12.5px,1.4vw,13.6px);font-weight:700;color:var(--hot-ink);margin-top:2px}
 .hero-wrap{max-width:1180px;margin:0 auto;padding:0 20px;position:relative;z-index:3}
 @media (min-width:900px){ .hero-wrap{padding:0 40px} }
 .hero-card{position:relative;margin-top:clamp(-120px,-9vw,-54px);background:rgba(255,255,255,.97);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid #FFFFFF;border-radius:var(--radius-lg);box-shadow:0 34px 70px -34px rgba(20,50,100,.35),0 2px 10px rgba(20,50,100,.05);padding:clamp(24px,4.4vw,52px)}
@@ -162,6 +173,8 @@ section[id],div[id].meal-block,div[id].park,#cta{scroll-margin-top:86px}
 .hero-facts{margin-top:30px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,1fr);gap:18px 12px}
 .hero-facts b{display:block;font-size:11px;letter-spacing:.14em;color:var(--label);font-weight:800;margin-bottom:4px}
 .hero-facts span{font-size:14px;color:var(--ink);font-weight:700}
+.hero-facts .fact-hot b{color:var(--hot)}
+.hero-facts .fact-hot span{color:var(--hot-dark)}
 @media (min-width:760px){
   .hero-facts{grid-template-columns:repeat(4,1fr);gap:0}
   .hero-facts div{padding:2px 20px;border-left:1px solid var(--line)}
@@ -317,6 +330,14 @@ section[id],div[id].meal-block,div[id].park,#cta{scroll-margin-top:86px}
 .badge24 b{font-size:18px;color:var(--ink);display:block;line-height:1.3;font-weight:800}
 .badge24 span{font-size:13.6px;color:var(--text);font-weight:500}
 .badge24 svg{width:26px;height:26px;color:var(--blue-600);flex:none}
+.badge24.hot{background:var(--hot-bg);border-color:var(--hot-line);border-left:3px solid var(--hot)}
+.badge24.hot svg{color:var(--hot)}
+.badge24.hot b{color:var(--hot-dark)}
+.badge24.hot span{color:var(--hot-ink)}
+.hours-hl{color:var(--hot)}
+.hours-table tr.row-hot th{color:var(--hot-dark)}
+.hours-table tr.row-hot td em{color:var(--hot)}
+.txt-hot{color:var(--hot);font-weight:800}
 .floors{display:grid;gap:12px}
 .floor{border:1px solid var(--line);background:#fff;border-radius:var(--radius);padding:20px 22px;display:flex;gap:16px;align-items:flex-start;box-shadow:var(--shadow-sm)}
 .floor b{font-family:"Bodoni Moda",serif;font-size:21px;font-weight:800;color:var(--label);line-height:1;flex:none;padding:8px 10px;background:var(--ice-100);border-radius:10px;min-width:54px;text-align:center}
@@ -427,6 +448,7 @@ footer .link-btn{padding:0;font-size:13.4px;font-weight:600;color:var(--text);te
 footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underline-offset:3px}
 .footer-list{list-style:none;margin:0;padding:0}
 .footer-list li{padding:2px 0}
+.footer-list li.footer-hot{color:var(--hot-dark);font-weight:700}
 .copy{margin-top:24px;font-size:12.4px;color:#475569;font-weight:500;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
 /* floating */
@@ -495,7 +517,7 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
     <span class="loc"><span class="dot"></span>충남 논산시 중앙로 464 논산타워 4~6층 · 논산 오거리</span>
     <a href="tel:041-735-3535">
       <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 3.5h3l1.5 4-1.8 1.3a12 12 0 0 0 5.5 5.5l1.3-1.8 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg>
-      24시간 입원 상담 041-735-3535
+      24시간 · 주말 입원 가능 041-735-3535
     </a>
   </div>
 </div>
@@ -547,13 +569,20 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
       <div class="hero-media" role="img" aria-label="논산경희한방병원 로비 전경"></div>
       <div class="hero-chips" aria-hidden="true">
         <span class="hero-chip"><span class="dot"></span>60병상 한방병원</span>
-        <span class="hero-chip"><span class="dot"></span>24시간 입원 상담</span>
+        <span class="hero-chip hero-chip--hot"><span class="dot"></span>24시간 · 주말 입원 가능</span>
       </div>
     </div>
     <div class="hero-wrap">
       <div class="hero-card">
         <span class="eyebrow">60병상 한방병원 · 양·한방 협진</span>
         <h1>입원이 필요한 순간,<br><span class="accent">논산 경희한방병원</span></h1>
+        <div class="hero-urgent" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></svg>
+          <div>
+            <b>24시간 · 주말 입원 가능</b>
+            <span>야간 · 토요일 · 일요일 · 공휴일 입원 가능</span>
+          </div>
+        </div>
         <p class="sub">한의원이 아닌 60병상 한방병원입니다. 진단부터 치료, 입원까지 같은 건물 안에서 이어지도록 4층 진료실과 6층 입원실을 함께 운영합니다.</p>
         <div class="hero-actions">
           <a class="btn btn-blue" href="tel:041-735-3535">
@@ -564,7 +593,7 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
         </div>
         <div class="hero-facts">
           <div><b>WARD</b><span>60병상 · 2~4인실</span></div>
-          <div><b>OPEN 24H</b><span>24시간·주말 입원 상담</span></div>
+          <div class="fact-hot"><b>OPEN 24H</b><span>24시간 · 주말 입원 가능</span></div>
           <div><b>ROOM</b><span>개인 TV·냉장고·전동침대</span></div>
           <div><b>PARKING</b><span>최대 4시간 무료 주차</span></div>
         </div>
@@ -597,7 +626,7 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
       <div class="ward">
         <div class="ward-head">
           <span class="ward-eyebrow">60병상 입원실</span>
-          <p class="ward-hint">2~4인실 병실 내부와 4·6층 입원실 복도입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+          <p class="ward-hint">2~4인실 병실 내부와 4·6층 입원실 복도입니다. <strong class="txt-hot">24시간 · 주말 입원</strong>이 가능하며, 사진을 누르면 크게 볼 수 있습니다.</p>
         </div>
         <div class="ward-grid">
           <button type="button" data-img="assets/bedroom.jpg" data-cap="입원실 · 전동침대 · 개인 TV · 냉장고">
@@ -647,7 +676,7 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
           <div class="diff-body">
             <span class="num">03 / ADMISSION</span>
             <h3>입원 · 60병상 2~4인실</h3>
-            <p>개인 TV와 냉장고, 전동침대를 갖춘 병실에서 입원 치료를 받으실 수 있습니다. 24시간·주말 입원 상담이 가능합니다.</p>
+            <p>개인 TV와 냉장고, 전동침대를 갖춘 병실에서 입원 치료를 받으실 수 있습니다. 야간·토요일·일요일·공휴일에도 <strong class="txt-hot">24시간 · 주말 입원</strong>이 가능합니다.</p>
           </div>
         </article>
       </div>
@@ -756,11 +785,11 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
         <div class="panel-grid">
           <div>
             <h3>입원 치료</h3>
-            <p class="desc">수술이나 사고 이후 집에서 관리하기 어려운 시기에, 병실에서 진료와 간호를 이어갑니다. 60병상 규모로 2~4인실을 운영합니다.</p>
+            <p class="desc">수술이나 사고 이후 집에서 관리하기 어려운 시기에, 병실에서 진료와 간호를 이어갑니다. 60병상 규모로 2~4인실을 운영하며, 야간·토요일·일요일·공휴일에도 입원하실 수 있습니다.</p>
             <ul class="checks">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>60병상 규모 · 2~4인실</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>병실마다 개인 TV · 개인 냉장고 · 전동침대</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>24시간·주말 입원 상담</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg><strong class="txt-hot">24시간 · 주말 입원 가능</strong></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>입원 기간 한방 치료와 양방 협진 병행</li>
             </ul>
           </div>
@@ -775,8 +804,9 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
         <div class="panel-grid">
           <div>
             <h3>교통사고·산재</h3>
-            <p class="desc">사고 뒤 목과 허리 통증으로 통원이 어려울 때 입원 치료를 상담합니다. 자동차보험 도수치료와 건강보험 도수치료를 모두 시행합니다.</p>
+            <p class="desc">사고 뒤 목과 허리 통증으로 통원이 어려울 때 입원 치료를 상담합니다. 자동차보험 도수치료와 건강보험 도수치료를 모두 시행하며, 야간·토요일·일요일·공휴일에도 입원하실 수 있습니다.</p>
             <ul class="checks">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg><strong class="txt-hot">24시간 · 주말 입원 가능</strong></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>자보(자동차보험) 도수치료 시행</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>건강보험 도수치료 시행</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>사고 후 경과 관찰과 물리치료</li>
@@ -1011,8 +1041,8 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">05 · 진료 시간 &amp; 층별 안내</span>
-        <h2>365일 진료,<br>입원 상담은 24시간</h2>
-        <p class="lead">외래 진료 시간은 아래와 같습니다. 일요일은 오전 예약 진료로 운영하며, 입원 상담은 시간과 관계없이 전화로 받습니다.</p>
+        <h2>365일 진료,<br><span class="hours-hl">24시간 · 주말 입원 가능</span></h2>
+        <p class="lead">외래 진료 시간은 아래와 같습니다. 일요일은 오전 예약 진료로 운영하며, 입원은 진료 시간과 관계없이 야간·토요일·일요일·공휴일에도 가능합니다.</p>
       </div>
 
       <div class="hours-grid">
@@ -1036,18 +1066,18 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
                 <th scope="row">공휴일</th>
                 <td><em>09:00 – 14:00</em></td>
               </tr>
-              <tr>
-                <th scope="row">입원 상담</th>
-                <td><em>24시간</em><small>주말·공휴일 포함</small></td>
+              <tr class="row-hot">
+                <th scope="row">입원 가능</th>
+                <td><em>24시간 · 주말</em><small>야간·토요일·일요일·공휴일 입원 가능</small></td>
               </tr>
             </tbody>
           </table>
 
-          <div class="badge24">
+          <div class="badge24 hot">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></svg>
             <div>
-              <b>24시간 입원 상담</b>
-              <span>진료 시간이 지나도 입원이 필요하면 041-735-3535로 연락해 주세요.</span>
+              <b>24시간 · 주말 입원 가능</b>
+              <span>야간·토요일·일요일·공휴일에도 입원이 필요하면 041-735-3535로 연락해 주세요.</span>
             </div>
           </div>
         </div>
@@ -1087,7 +1117,7 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
       <div class="sec-head">
         <span class="eyebrow">06 · 입원·시설</span>
         <h2>입원 생활이 편하도록</h2>
-        <p class="lead">병실마다 개인 TV와 냉장고, 전동침대를 두었습니다. 6층 구내식당에서 식사를 준비하고, 건물 주차장은 최대 4시간 무료입니다.</p>
+        <p class="lead">병실마다 개인 TV와 냉장고, 전동침대를 두었습니다. <strong class="txt-hot">24시간 · 주말 입원</strong>이 가능하며, 6층 구내식당에서 식사를 준비하고, 건물 주차장은 최대 4시간 무료입니다.</p>
       </div>
 
       <div class="feat-grid">
@@ -1240,7 +1270,7 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
           </div>
           <div class="info-row">
             <dt>전화</dt>
-            <dd><a href="tel:041-735-3535">041-735-3535</a><small>입원 상담 24시간</small></dd>
+            <dd><a href="tel:041-735-3535">041-735-3535</a><small>24시간 · 주말 입원 가능</small></dd>
           </div>
           <div class="info-row">
             <dt>진료</dt>
@@ -1341,7 +1371,7 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
       <span class="eyebrow">상담 안내</span>
       <h2>입원·진료 상담은 전화로 편하게</h2>
       <a class="tel" href="tel:041-735-3535">041-735-3535</a>
-      <p class="note">24시간 입원 상담 · 주말·공휴일 포함</p>
+      <p class="note"><strong>24시간 · 주말 입원 가능</strong> · 야간·토요일·일요일·공휴일</p>
       <div class="cta-actions">
         <a class="btn btn-white" href="tel:041-735-3535">전화 상담</a>
         <button class="btn btn-ghost" type="button" data-kakao>카카오톡 상담</button>
@@ -1363,6 +1393,7 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
           <li>평일 09:00–18:00 <span style="color:#526884;font-weight:500">(점심 12:30–13:30)</span></li>
           <li>토요일·공휴일 09:00–14:00</li>
           <li>일요일 오전 예약 진료</li>
+          <li class="footer-hot">24시간 · 주말 입원 가능</li>
         </ul>
       </div>
       <div>
@@ -1378,7 +1409,7 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
     </div>
     <div class="copy">
       <span>© <span id="year">2026</span> 논산경희한방병원. All rights reserved.</span>
-      <span>입원 상담 24시간 · 041-735-3535</span>
+      <span>24시간 · 주말 입원 가능 · 041-735-3535</span>
     </div>
   </div>
 </footer>
@@ -1463,12 +1494,13 @@ var KAKAO_CHANNEL_URL = "";
    ============================================================ */
 var NOTICE_CONFIG = {
   enabled: true,
-  id: "2026-12-17-open",
+  id: "2026-12-18-weekend-admission",
   badge: "병원 공지",
-  title: "**24시간** · 주말 입원 상담 안내",
+  title: "**24시간 · 주말 입원 가능** 안내",
   lines: [
     "논산경희한방병원은 양·한방 협진 60병상(2~4인실) 입원실을 운영하고 있습니다.",
-    "- 진료시간 외·주말 입원 문의: 6층 간호과 또는 **041-735-3535**",
+    "**24시간 · 주말 입원 가능** — 야간·토요일·일요일·공휴일에도 입원하실 수 있습니다.",
+    "- 입원 문의: 6층 간호과 또는 **041-735-3535** (24시간)",
     "- 통증클리닉(도수 · 체외충격파 · 냉각 · CPM · 견인) 및 교통사고·산재·수술 후 재활 입원 상담",
     "- 건물 지하주차장 최대 4시간 무료 주차"
   ],
