@@ -218,7 +218,7 @@ section[id],div[id].meal-block,div[id].park,#cta{scroll-margin-top:86px}
 /* doctors */
 .docs{display:grid;gap:16px;margin-top:40px;grid-template-columns:1fr}
 @media (min-width:760px){ .docs{grid-template-columns:1fr 1fr} }
-.doc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,3vw,34px);position:relative;overflow:hidden;box-shadow:var(--shadow-sm)}
+.doc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,3vw,34px);position:relative;overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
 .doc::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--blue-600),#93C5FD 55%,transparent)}
 .doc-top{display:flex;align-items:center;gap:16px}
 .mono{width:64px;height:64px;border-radius:50%;border:1px solid var(--ice-200);display:grid;place-items:center;font-size:23px;font-weight:700;color:var(--blue-800);flex:none;background:var(--ice-100)}
@@ -230,7 +230,15 @@ section[id],div[id].meal-block,div[id].park,#cta{scroll-margin-top:86px}
 .doc h3{font-size:22px;color:var(--blue-900)}
 .doc .role{font-size:12.5px;letter-spacing:.05em;color:var(--label);margin-top:4px;font-weight:700}
 .doc p.about{margin-top:16px;font-size:14.8px;line-height:1.82;color:var(--text);font-weight:500}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line-soft)}
+/* 의료진 약력 */
+.career{margin:16px 0 18px;padding:15px 18px 16px;background:var(--ice-50);border:1px solid var(--line);border-radius:var(--radius-sm)}
+.career-title{font-size:11.5px;letter-spacing:.14em;color:var(--label);font-weight:800;margin:0 0 9px}
+.career-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.career-list li{position:relative;padding-left:13px;font-size:14.5px;line-height:1.62;color:var(--text);font-weight:500;word-break:keep-all}
+.career-list li::before{content:"";position:absolute;left:1px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--blue-500)}
+.career-list li.now{color:var(--blue-800);font-weight:700}
+@media (max-width:420px){ .career{padding:14px 15px 15px} .career-list li{font-size:14px} }
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line-soft)}
 .chip{font-size:12.5px;padding:6px 12px;border:1px solid var(--ice-200);border-radius:999px;color:var(--label);background:var(--ice-100);font-weight:700}
 .doc-note{margin-top:22px;font-size:13.6px;color:var(--muted);font-weight:500;display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;line-height:1.7}
 .doc-note svg{width:16px;height:16px;color:var(--blue-600);flex:none;margin-top:3px}
@@ -667,6 +675,22 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
             </div>
           </div>
           <p class="about">한방 진료와 입원 환자 진료를 함께 봅니다. 환자 상태에 맞춰 침·약침·추나와 한방 물리요법을 조합합니다.</p>
+          <div class="career">
+            <h4 class="career-title">약력</h4>
+            <ul class="career-list">
+              <li>1987년 경희대학교 한의과대학 졸업</li>
+              <li>임상경력 38년</li>
+              <li>서천 명가한의원장</li>
+              <li>안산 경희한방병원 진료부장</li>
+              <li>강경 라파엘요양병원 한방진료원장</li>
+              <li>전주 원탑한의원장</li>
+              <li>대한 침구학회 정회원</li>
+              <li>대한 한방내과학회 정회원</li>
+              <li>대한 한방피부미용학회 정회원</li>
+              <li>대한 약침학회 정회원</li>
+              <li class="now">현 논산경희한방병원 병원장</li>
+            </ul>
+          </div>
           <div class="chips">
             <span class="chip">한방 진료</span>
             <span class="chip">추나·약침</span>
@@ -677,7 +701,7 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
         <article class="doc">
           <div class="doc-top">
             <button class="doc-photo" type="button" data-img="assets/doctor-lim.jpg" data-cap="임채명 원장 · 가정의학과 전문의" aria-label="임채명 원장 사진 크게 보기">
-              <img src="assets/doctor-lim.jpg" alt="임채명 원장" width="600" height="600" loading="lazy">
+              <img src="assets/doctor-lim.jpg" alt="임채명 원장" width="1105" height="1424" loading="lazy">
             </button>
             <div>
               <h3>임채명</h3>
@@ -685,6 +709,16 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
             </div>
           </div>
           <p class="about">양방 진료로 입원 환자의 전반적인 상태를 함께 살핍니다. 한방 치료와 병행이 필요한 경우 협진으로 진료합니다.</p>
+          <div class="career">
+            <h4 class="career-title">약력</h4>
+            <ul class="career-list">
+              <li>가정의학과 전문의</li>
+              <li>대한가정의학회 정회원</li>
+              <li>대한미용비만재생의학회 정회원</li>
+              <li>대전 아주정형외과의원 부원장 역임</li>
+              <li>천안 이민형이비인후과 부원장 역임</li>
+            </ul>
+          </div>
           <div class="chips">
             <span class="chip">양·한방 협진</span>
             <span class="chip">가정의학과 진료</span>
