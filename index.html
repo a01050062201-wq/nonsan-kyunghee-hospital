@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#EFF6FF">
-<meta name="description" content="논산 오거리 논산타워 4~6층, 60병상 한방병원. 양·한방 협진, 교통사고·산재, 수술 후 재활, 통증클리닉(도수치료·체외충격파·냉각치료), 추나·약침, 24시간·주말 입원 가능.">
+<meta name="description" content="논산 오거리 논산타워 4~6층, 60병상 한방병원. 양·한방 협진, 교통사고·산재, 수술 후 재활, 통증클리닉 8가지 치료(도수치료·체외충격파·CPM·견인·페인컨트롤러·신장분사·자기장·심부온열), 추나·약침, 24시간·주말 입원 가능.">
 <title>논산경희한방병원</title>
 <!--
   논산경희한방병원 홈페이지 시안 (2026.12 · 화이트 프리미엄 리디자인)
@@ -20,8 +20,10 @@
      색을 바꿀 때는 아래 :root 값만 고치면 전체에 반영됩니다.
   ▶ 모든 콘텐츠 사진은 1:1 정사각(assets/*.jpg, 1000×1000)입니다. 히어로 배너의
      로비 사진(hero-lobby.jpg)만 와이드 비율을 유지합니다.
-  ▶ '04 통증클리닉' 섹션은 pain-clinic(안내 표지)·manual-therapy(도수치료)·
-     shockwave(체외충격파 기기)·cooling(냉각치료기) 4장의 1:1 사진을 씁니다.
+  ▶ '04 통증클리닉' 섹션은 8가지 치료(도수치료·체외충격파·CPM·견인치료·페인컨트롤러·
+     신장분사치료·자기장치료·심부온열치료)를 카드로 정리합니다. 사진은 pain-clinic(안내 표지)·
+     manual-therapy(도수치료)·shockwave(체외충격파 기기)·cooling(신장분사·냉각치료기) 4장의
+     1:1 사진을 쓰고, 나머지 5가지는 선 아이콘(.tx-art)으로 표시합니다.
   ▶ 첫 화면 공지 팝업은 아래 script 의 NOTICE_CONFIG 하나로 관리합니다.
      (enabled:false 면 뜨지 않고, title·lines·cta 를 고치면 내용이 바뀝니다. id 를 바꾸면
       '오늘 하루 보지 않기' 기록이 새로 시작됩니다.)
@@ -291,6 +293,10 @@ section[id],div[id].meal-block,div[id].park,#cta{scroll-margin-top:86px}
 .tx-media img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .tx-media:hover img,.tx-media:focus-visible img{transform:scale(1.05)}
 .tx-media .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;font-size:11.8px;font-weight:600;color:#fff;text-align:left;letter-spacing:.02em;line-height:1.4;background:linear-gradient(transparent,rgba(8,22,46,.88))}
+.tx-art{display:grid;place-items:center;aspect-ratio:1/1;background:radial-gradient(circle at 78% 18%,rgba(37,99,235,.12),transparent 58%),linear-gradient(160deg,var(--ice-50),var(--ice-100));border-bottom:1px solid var(--line-soft);overflow:hidden}
+.tx-art svg{width:104px;height:104px;color:var(--blue-600);opacity:.88}
+.tx--intro{grid-column:1/-1}
+.tx h3 small{font-size:12.5px;font-weight:700;color:var(--label);letter-spacing:-.01em;margin-left:2px;white-space:nowrap}
 .tx-body{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}
 .tx .num{display:inline-flex;align-items:center;font-size:11px;letter-spacing:.1em;color:var(--label);background:var(--ice-100);border:1px solid var(--ice-200);border-radius:999px;padding:5px 11px;font-weight:800;align-self:flex-start}
 .tx h3{font-size:18px;margin:11px 0 8px;color:var(--blue-900)}
@@ -301,6 +307,15 @@ section[id],div[id].meal-block,div[id].park,#cta{scroll-margin-top:86px}
 .tx-facts dd{margin:0;color:var(--text);font-weight:500}
 .tx-link{margin-top:auto;padding-top:15px;font-size:12.8px;font-weight:700;color:var(--blue-600);text-decoration:none;display:inline-flex;align-items:center;gap:5px;align-self:flex-start}
 .tx-link:hover{color:var(--blue-800);text-decoration:underline}
+@media (min-width:760px){
+  .tx--intro{flex-direction:row;align-items:stretch}
+  .tx--intro .tx-media{flex:0 0 300px;min-height:300px}
+  .tx--intro .tx-media img{height:100%;object-fit:cover}
+  .tx--intro .tx-body{padding:26px 30px 28px;justify-content:center}
+  .tx--intro h3{font-size:23px;margin:10px 0 10px}
+  .tx--intro p.desc{font-size:14.8px;max-width:64ch}
+  .tx--intro .tx-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px}
+}
 .ins{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:clamp(20px,2.6vw,28px);display:grid;gap:20px}
 @media (min-width:820px){ .ins{grid-template-columns:1.1fr .9fr;align-items:center;gap:34px} }
 .ins .ins-label{font-size:11.5px;letter-spacing:.1em;color:var(--label);font-weight:800;background:var(--ice-100);border:1px solid var(--ice-200);border-radius:999px;padding:5px 11px;display:inline-flex}
@@ -666,7 +681,7 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
           <div class="diff-body">
             <span class="num">02 / TREATMENT</span>
             <h3>치료 · 도수치료와 체외충격파</h3>
-            <p>건강보험·자보 도수치료를 시행하고, 체외충격파와 추나·약침 등 한방 치료를 함께 합니다. 환자 상태에 따라 치료 방향을 정합니다.</p>
+            <p>건강보험·자보 도수치료를 시행하고, 통증클리닉의 체외충격파·냉각치료 등 8가지 치료와 추나·약침을 함께 합니다. 환자 상태에 따라 치료 방향을 정합니다.</p>
           </div>
         </article>
         <article class="diff">
@@ -843,12 +858,12 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
         <div class="panel-grid">
           <div>
             <h3>도수치료·체외충격파</h3>
-            <p class="desc">손으로 하는 도수치료와 체외충격파로 근육과 관절의 긴장, 통증을 다룹니다. 냉각치료까지 통증클리닉에서 함께 진행하며, 물리치료사가 환자 상태를 확인하며 시행합니다.</p>
+            <p class="desc">손으로 하는 도수치료와 체외충격파로 근육과 관절의 긴장, 통증을 다룹니다. 통증클리닉에서 8가지 치료를 함께 운영하며, 물리치료사가 환자 상태를 확인하며 시행합니다.</p>
             <ul class="checks">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>건강보험 도수치료 시행</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>자보 도수치료 시행</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>체외충격파 치료</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>냉각치료·CPM·견인치료 병행</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>신장분사(냉각)·CPM·견인·페인컨트롤러·자기장·심부온열 병행</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>입원·통원 모두 상담 가능</li>
             </ul>
             <a class="tx-link" href="#pain" style="margin-top:22px;font-size:13.4px">통증클리닉 치료 설명 보기 →</a>
@@ -917,33 +932,35 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">04 · 통증클리닉</span>
-        <h2>통증클리닉에서<br>도수·충격파·냉각치료까지</h2>
-        <p class="lead">통증클리닉에서 도수치료·체외충격파·냉각치료를 비롯해 통증치료·CPM치료·견인치료를 함께 운영합니다. 진료로 상태를 확인한 뒤, 환자에게 필요한 치료를 조합해 진행합니다.</p>
+        <h2>통증클리닉 8가지 치료,<br>도수치료부터 심부온열까지</h2>
+        <p class="lead">도수치료·체외충격파·CPM(무릎·어깨)·견인치료·페인컨트롤러(통증치료)·신장분사치료(냉각치료)·자기장치료·심부온열치료까지 8가지 치료를 운영합니다. 진료로 상태를 확인한 뒤, 환자에게 필요한 치료를 조합해 진행합니다.</p>
       </div>
 
-      <div class="chips tx-chips">
+      <div class="chips tx-chips" aria-label="통증클리닉 8가지 치료">
         <span class="chip">도수치료</span>
-        <span class="chip">체외충격파 치료</span>
-        <span class="chip">냉각치료</span>
-        <span class="chip">통증치료</span>
-        <span class="chip">CPM치료</span>
+        <span class="chip">체외충격파</span>
+        <span class="chip">CPM(무릎·어깨)</span>
         <span class="chip">견인치료</span>
+        <span class="chip">페인컨트롤러(통증치료)</span>
+        <span class="chip">신장분사치료(냉각치료)</span>
+        <span class="chip">자기장치료</span>
+        <span class="chip">심부온열치료</span>
       </div>
 
       <div class="tx-grid">
-        <article class="tx">
-          <button class="tx-media" type="button" data-img="assets/pain-clinic.jpg" data-cap="통증클리닉 안내 · 도수치료·냉각치료·통증치료·CPM치료·견인치료">
+        <article class="tx tx--intro">
+          <button class="tx-media" type="button" data-img="assets/pain-clinic.jpg" data-cap="통증클리닉 안내 · 8가지 치료를 운영합니다">
             <img src="assets/pain-clinic.jpg" alt="통증클리닉 안내 표지판과 도수치료실 출입구" width="1000" height="1000" loading="lazy">
             <span class="cap">통증클리닉 안내</span>
           </button>
           <div class="tx-body">
-            <span class="num">01 / PAIN CLINIC</span>
-            <h3>통증클리닉</h3>
-            <p class="desc">목과 어깨, 허리 통증부터 사고 후 통증까지 한자리에서 봅니다. 진료를 본 뒤 바로 이어서 치료받을 수 있도록 진료실과 치료실을 함께 두었습니다.</p>
+            <span class="num">PAIN CLINIC · 통증클리닉</span>
+            <h3>통증클리닉 8가지 치료</h3>
+            <p class="desc">목과 어깨, 허리 통증부터 사고 후 통증까지 한자리에서 봅니다. 진료를 본 뒤 바로 이어서 치료받을 수 있도록 진료실과 치료실을 함께 두었고, 8가지 치료를 환자 상태에 맞게 조합해 진행합니다.</p>
             <dl class="tx-facts">
               <div><dt>대상</dt><dd>목·어깨·허리 통증, 사고 후 통증</dd></div>
               <div><dt>진행</dt><dd>진료 후 치료 프로그램 결정</dd></div>
-              <div><dt>운영</dt><dd>도수·냉각·통증·CPM·견인치료</dd></div>
+              <div><dt>운영</dt><dd>도수·체외충격파·CPM·견인·페인컨트롤러·신장분사·자기장·심부온열</dd></div>
             </dl>
           </div>
         </article>
@@ -954,7 +971,7 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
             <span class="cap">도수치료</span>
           </button>
           <div class="tx-body">
-            <span class="num">02 / MANUAL</span>
+            <span class="num">01 / MANUAL</span>
             <h3>도수치료</h3>
             <p class="desc">숙련된 물리치료사가 손으로 관절과 근육을 직접 조작해 정렬을 바로잡고 긴장을 풀어갑니다. 관절의 가동성과 안정성 회복, 근육 긴장 완화를 함께 봅니다.</p>
             <dl class="tx-facts">
@@ -971,7 +988,7 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
             <span class="cap">체외충격파 치료기</span>
           </button>
           <div class="tx-body">
-            <span class="num">03 / SHOCKWAVE</span>
+            <span class="num">02 / SHOCKWAVE</span>
             <h3>체외충격파</h3>
             <p class="desc">힘줄과 인대, 근육처럼 손상된 조직에 강한 에너지를 전달해 통증을 줄이고 조직 재생을 돕는 비수술 치료입니다. 수술 없이 통증을 다루는 방법으로, 부위와 강도는 상태에 맞춰 조절합니다.</p>
             <dl class="tx-facts">
@@ -983,17 +1000,130 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
         </article>
 
         <article class="tx">
-          <button class="tx-media" type="button" data-img="assets/cooling.jpg" data-cap="통증클리닉 치료실 · 오른쪽 냉각치료기">
-            <img src="assets/cooling.jpg" alt="통증클리닉 치료실, 견인기와 체외충격파 치료기, 냉각치료기" width="1000" height="1000" loading="lazy">
+          <div class="tx-art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 48h26"/>
+              <circle cx="48" cy="48" r="6.5"/>
+              <path d="M52 53l18 20"/>
+              <path d="M55 42l19-13" opacity=".5" stroke-dasharray="4 4"/>
+              <path d="M78 22a36 36 0 0 1 4 30" opacity=".8"/>
+              <path d="M82 46l-1-6 6 2" opacity=".8"/>
+            </svg>
+          </div>
+          <div class="tx-body">
+            <span class="num">03 / CPM</span>
+            <h3>CPM <small>무릎·어깨</small></h3>
+            <p class="desc">기계가 무릎이나 어깨 관절을 일정한 범위 안에서 천천히 반복해 움직여 주는 지속적 수동 운동(CPM) 치료입니다. 관절 수술 후나 움직임이 제한된 경우 관절 운동 범위를 유지하고 회복하는 데 씁니다.</p>
+            <dl class="tx-facts">
+              <div><dt>대상</dt><dd>무릎·어깨 관절 수술 후, 관절 운동 제한</dd></div>
+              <div><dt>방식</dt><dd>기계가 정해진 범위로 천천히 반복 운동</dd></div>
+              <div><dt>안내</dt><dd>각도·속도는 진료 후 결정</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="tx">
+          <div class="tx-art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M50 32v36"/>
+              <rect x="39" y="37" width="22" height="7.5" rx="3.5"/>
+              <rect x="39" y="47" width="22" height="7.5" rx="3.5"/>
+              <rect x="39" y="57" width="22" height="7.5" rx="3.5"/>
+              <path d="M50 24V12M44 18l6-6 6 6"/>
+              <path d="M50 76v12M44 82l6 6 6-6"/>
+            </svg>
+          </div>
+          <div class="tx-body">
+            <span class="num">04 / TRACTION</span>
+            <h3>견인치료</h3>
+            <p class="desc">목과 허리에 가해지는 부담을 줄이도록 기계로 몸을 천천히 늘려 주는 치료입니다. 경추·요추에 가해지는 압력을 낮춰 목·허리 통증과 근육 긴장 완화를 돕습니다.</p>
+            <dl class="tx-facts">
+              <div><dt>대상</dt><dd>목·허리 통증, 디스크·근육 긴장</dd></div>
+              <div><dt>방식</dt><dd>견인기로 압력을 낮춰 천천히 늘려 줌</dd></div>
+              <div><dt>안내</dt><dd>강도·시간은 진료 후 결정</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="tx">
+          <div class="tx-art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 72h64"/>
+              <rect x="27" y="52" width="12" height="16" rx="3"/>
+              <rect x="61" y="52" width="12" height="16" rx="3"/>
+              <path d="M27 72v-4M73 72v-4" opacity=".6"/>
+              <path d="M41 56l4-8 4 8 4-8 4 8 4-8 4 8"/>
+              <path d="M41 66h18" opacity=".5" stroke-dasharray="3 4"/>
+            </svg>
+          </div>
+          <div class="tx-body">
+            <span class="num">05 / PAIN CONTROLLER</span>
+            <h3>페인컨트롤러 <small>통증치료</small></h3>
+            <p class="desc">피부에 붙인 전극을 통해 통증 부위로 전기 자극을 전달해 통증 완화를 돕는 기기 치료입니다. 진료로 통증 부위와 상태를 확인한 뒤 강도와 시간을 정해 진행합니다.</p>
+            <dl class="tx-facts">
+              <div><dt>대상</dt><dd>목·어깨·허리 통증 등 만성 통증</dd></div>
+              <div><dt>방식</dt><dd>피부 전극으로 전기 자극 전달</dd></div>
+              <div><dt>안내</dt><dd>강도·시간은 진료 후 결정</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="tx">
+          <button class="tx-media" type="button" data-img="assets/cooling.jpg" data-cap="통증클리닉 치료실 · 오른쪽 냉각치료기(신장분사치료)">
+            <img src="assets/cooling.jpg" alt="통증클리닉 치료실, 견인기와 체외충격파 치료기, 신장분사 냉각치료기" width="1000" height="1000" loading="lazy">
             <span class="cap">통증클리닉 치료실 · 냉각치료기</span>
           </button>
           <div class="tx-body">
-            <span class="num">04 / COOLING</span>
-            <h3>냉각치료</h3>
-            <p class="desc">차가운 자극으로 통증 부위를 식히는 물리치료입니다. 부기와 열감이 있는 급성기 통증 부위에 적용하며, 통증클리닉에서 다른 치료와 함께 진행합니다.</p>
+            <span class="num">06 / COOLING</span>
+            <h3>신장분사치료 <small>냉각치료</small></h3>
+            <p class="desc">냉각 스프레이로 통증 부위를 순간적으로 식힌 뒤, 근육을 부드럽게 늘려 주는 치료입니다. 뭉친 근육의 긴장을 풀고 목·어깨·허리의 근막 통증 완화를 돕습니다.</p>
             <dl class="tx-facts">
-              <div><dt>대상</dt><dd>부종·열감이 동반된 통증 부위</dd></div>
-              <div><dt>시행</dt><dd>냉각치료기로 부위에 냉자극</dd></div>
+              <div><dt>대상</dt><dd>뭉친 근육, 근막 통증, 목·어깨 결림</dd></div>
+              <div><dt>방식</dt><dd>냉각 분사 후 근육을 천천히 신장</dd></div>
+              <div><dt>특징</dt><dd>주사 없는 비침습 치료</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="tx">
+          <div class="tx-art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 20v28a18 18 0 0 0 36 0V20H57v28a7 7 0 0 1-14 0V20Z"/>
+              <path d="M32 28h11M57 28h11" opacity=".6"/>
+              <path d="M22 32a24 24 0 0 1 7-13" opacity=".7"/>
+              <path d="M78 32a24 24 0 0 0-7-13" opacity=".7"/>
+              <path d="M18 42a30 30 0 0 1 4-8" opacity=".45"/>
+              <path d="M82 42a30 30 0 0 0-4-8" opacity=".45"/>
+            </svg>
+          </div>
+          <div class="tx-body">
+            <span class="num">07 / MAGNETIC</span>
+            <h3>자기장치료</h3>
+            <p class="desc">자기장을 통증 부위에 적용해 조직의 회복과 통증 완화를 돕는 물리치료입니다. 환자 상태에 맞춰 자기장을 전달하며, 다른 치료와 함께 진행합니다.</p>
+            <dl class="tx-facts">
+              <div><dt>대상</dt><dd>관절·척추 주변 통증, 회복기 재활</dd></div>
+              <div><dt>방식</dt><dd>자기장을 통증 부위에 적용</dd></div>
+              <div><dt>안내</dt><dd>시간·강도는 진료 후 결정</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="tx">
+          <div class="tx-art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="28" y="68" width="44" height="11" rx="5.5"/>
+              <path d="M38 56c-3-5 3-8 0-13s3-8 0-13"/>
+              <path d="M50 58c-3-6 3-9 0-15s3-9 0-15"/>
+              <path d="M62 56c-3-5 3-8 0-13s3-8 0-13"/>
+            </svg>
+          </div>
+          <div class="tx-body">
+            <span class="num">08 / DEEP HEAT</span>
+            <h3>심부온열치료</h3>
+            <p class="desc">심부 조직까지 온열 자극을 전달해 근육의 긴장을 풀고 혈액 순환을 돕는 물리치료입니다. 만성 통증이나 뻣뻣한 관절 주변에 적용하며, 상태에 맞춰 강도와 시간을 정합니다.</p>
+            <dl class="tx-facts">
+              <div><dt>대상</dt><dd>만성 통증, 근육 긴장, 뻣뻣한 관절</dd></div>
+              <div><dt>방식</dt><dd>심부까지 온열 자극 전달</dd></div>
               <div><dt>안내</dt><dd>시간·강도는 진료 후 결정</dd></div>
             </dl>
           </div>
@@ -1032,7 +1162,7 @@ footer .link-btn:hover{color:var(--label);text-decoration:underline;text-underli
         </div>
       </div>
 
-      <p class="care-note">도수치료·체외충격파·냉각치료는 진료 후 환자 상태에 따라 시행 여부와 횟수를 정합니다. 입원·통원 모두 상담할 수 있고, 비용과 보험 적용은 원무과(041-735-3535)로 확인해 주세요.</p>
+      <p class="care-note">통증클리닉 8가지 치료는 진료 후 환자 상태에 따라 시행 여부와 횟수를 정합니다. 입원·통원 모두 상담할 수 있고, 비용과 보험 적용은 원무과(041-735-3535)로 확인해 주세요.</p>
     </div>
   </section>
 
@@ -1501,7 +1631,7 @@ var NOTICE_CONFIG = {
     "논산경희한방병원은 양·한방 협진 60병상(2~4인실) 입원실을 운영하고 있습니다.",
     "**24시간 · 주말 입원 가능** — 야간·토요일·일요일·공휴일에도 입원하실 수 있습니다.",
     "- 입원 문의: 6층 간호과 또는 **041-735-3535** (24시간)",
-    "- 통증클리닉(도수 · 체외충격파 · 냉각 · CPM · 견인) 및 교통사고·산재·수술 후 재활 입원 상담",
+    "- 통증클리닉 8가지 치료(도수·체외충격파·CPM·견인·페인컨트롤러·신장분사·자기장·심부온열) 및 교통사고·산재·수술 후 재활 입원 상담",
     "- 건물 지하주차장 최대 4시간 무료 주차"
   ],
   cta: { label: "전화 상담 (041-735-3535)", href: "tel:041-735-3535" },
